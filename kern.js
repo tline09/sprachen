@@ -1,0 +1,62 @@
+// Reine Logik ohne Oberfläche: Karten, Fächer, Zusammenführen, Prüfen von Antworten.
+(function (g) {
+  const TAGE = [0, 1, 2, 5, 12, 30]; // Abstand in Tagen pro Fach
+  const pad = n => String(n).padStart(2, '0');
+  const tag = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const plus = (t, n) => { const [y, m, d] = t.split('-').map(Number); return tag(new Date(y, m - 1, d + n)); };
+  const putz = s => String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/\([^)]*\)/g, ' ').replace(/\+ (verb|nomen)/g, ' ').replace(/[¿?¡!.,;:«»"…]/g, ' ').replace(/\s+/g, ' ').trim();
+  const flach = s => putz(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').replace(/æ/g, 'ae');
+  const ohneArtikel = s => s.replace(/^(el|la|los|las|un|una|le|les|des|une|to|the|a|an) /, '').replace(/^l'/, '');
+  function abstand(a, b) {
+    let v = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) { const w = [i]; for (let j = 1; j <= b.length; j++) w[j] = Math.min(v[j] + 1, w[j - 1] + 1, v[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); v = w; }
+    return v[b.length];
+  }
+  // -> { ok, hinweis }
+  function pruefe(eingabe, soll) {
+    const a = putz(eingabe), b = putz(soll);
+    if (!a) return { ok: false, hinweis: '' };
+    if (a === b) return { ok: true, hinweis: '' };
+    if (flach(a) === flach(b)) return { ok: true, hinweis: 'Achte auf die Akzente.' };
+    const fa = ohneArtikel(flach(a)), fb = ohneArtikel(flach(b));
+    if (fa === fb) return { ok: true, hinweis: /^to /.test(b) ? '' : 'Achte auf den Artikel.' };
+    if (fb.length >= 6 && abstand(fa, fb) === 1) return { ok: true, hinweis: 'Kleiner Tippfehler, vergleiche die Schreibweise.' };
+    return { ok: false, hinweis: '' };
+  }
+  function themen(inhalt) { // Zeilen in Karten umwandeln
+    const alle = {};
+    for (const l of Object.keys(inhalt)) for (const t of inhalt[l].themen) {
+      t.karten = t.w.trim().split('\n').map(z => { const [f, d, x] = z.split('|').map(s => s.trim()); const k = { id: l + ':' + flach(f).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), l, f, d, x, t: t.id }; if (alle[k.id]) k.id += '-' + t.id; alle[k.id] = k; return k; });
+    }
+    return alle;
+  }
+  const leer = () => ({ app: 'sprachen', v: 1, w: {}, p: {}, a: {}, g: {}, s: { u: 0 }, d: {} });
+  const sortiert = o => o && typeof o === 'object' && !Array.isArray(o) ? Object.keys(o).sort().reduce((r, k) => (r[k] = sortiert(o[k]), r), {}) : o;
+  const text = o => JSON.stringify(sortiert(o));
+  const neuer = (x, y) => !x ? y : !y ? x : (x.u || 0) !== (y.u || 0) ? ((x.u || 0) > (y.u || 0) ? x : y) : (text(x) >= text(y) ? x : y);
+  function misch(a, b) { // zwei Stände zusammenführen: pro Eintrag gewinnt der neuere
+    const r = leer();
+    for (const doc of [a, b]) {
+      if (!doc || doc.app !== 'sprachen') continue;
+      for (const f of ['w', 'p', 'a', 'g']) for (const id in doc[f] || {}) if (doc[f][id] && typeof doc[f][id] === 'object') r[f][id] = neuer(r[f][id], doc[f][id]);
+      r.s = neuer(r.s, doc.s);
+      for (const t in doc.d || {}) for (const ger in doc.d[t]) { const z = ((r.d[t] = r.d[t] || {})[ger] = r.d[t][ger] || {}); for (const l in doc.d[t][ger]) z[l] = Math.max(z[l] || 0, doc.d[t][ger][l]); }
+    }
+    return r;
+  }
+  function note(p, wie, heute, patzer, jetzt) { // wie: 0 nochmal, 1 gewusst, 2 einfach
+    const alt = p && p.b || 0;
+    let b = wie === 0 ? 1 : patzer ? 1 : Math.min(5, wie === 2 ? Math.max(3, alt + 2) : alt + 1);
+    const n = { b, due: wie === 0 ? heute : plus(heute, TAGE[b]), n: (p && p.n || 0) + 1, f: (p && p.f || 0) + (wie === 0 ? 1 : 0), s: p && p.s || heute, u: jetzt };
+    return n;
+  }
+  function zerlege(zeile) { // «Wort = Übersetzung», Tab, Strichpunkt oder « - »
+    const z = zeile.trim(); if (!z) return null;
+    const m = z.match(/^(.+?)(?:\t+|\s*[=;|→]\s*|\s+[-–—]\s+|:\s+)(.+)$/);
+    if (!m) return { a: z, b: '' };
+    const rest = m[2].split(/\t+|\s*[|;]\s*/);
+    return { a: m[1].trim(), b: rest[0].trim(), x: (rest[1] || '').trim() };
+  }
+  g.KERN = { TAGE, tag, plus, putz, flach, ohneArtikel, pruefe, themen, leer, misch, text, note, zerlege };
+  if (typeof module !== 'undefined') module.exports = g.KERN;
+})(typeof window !== 'undefined' ? window : globalThis);
