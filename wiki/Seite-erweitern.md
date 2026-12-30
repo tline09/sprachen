@@ -23,7 +23,7 @@ Für eigene Wörter und Themen reicht die Seite selbst, siehe [Wörter und Theme
 
 1. Datei auf GitHub öffnen und auf den Stift klicken.
 2. Ändern und mit **Commit changes** speichern.
-3. In `sw.js` die Nummer erhöhen, zum Beispiel `sprachen-18` auf `sprachen-19`.
+3. In `sw.js` die Nummer erhöhen, zum Beispiel `sprachen-19` auf `sprachen-20`.
 4. Nach 1 bis 2 Minuten ist es online.
 
 ## Neues Thema mit Wörtern
@@ -89,6 +89,7 @@ Unter `anja/` liegt eine eigene Version: https://tline09.github.io/sprachen/anja
 | `inhalt/b2-es.js`, `inhalt/b2-fr.js` | Spanisch B2 und Französisch B1/B2, nur in dieser Version geladen |
 | `inhalt/c1-test1.js`, `c1-test2.js` | zwei vollständige Übungstests C1 Advanced, Tipps pro Prüfungsteil, Umrechnung der Punkte |
 | `inhalt/c1-training.js` | Trainingspaket Use of English und Reading, mit Erklärungen |
+| `inhalt/c1-training2.js` | Umformen, Wortpartner, Lesen auf Zeit und der Zeitplan (`P.zeit`) |
 | `inhalt/c1-en.js` | Englisch C1 und Prüfungsübungen, nur in dieser Version geladen |
 | `anja/sw.js` | eigener Offline-Betrieb, Nummer bei Änderungen ebenfalls erhöhen |
 
