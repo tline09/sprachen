@@ -1,6 +1,6 @@
 'use strict';
 const K = window.KERN, INH = window.INHALT, FEST = K.themen(INH);
-const SPR = { es: { n: 'Spanisch', st: { 'es-ES': 'Spanien', 'es-MX': 'Mexiko' }, z: 'áéíóúñü¿¡', tl: 'es' }, fr: { n: 'Französisch', st: { 'fr-FR': 'Frankreich', 'fr-CH': 'Schweiz' }, z: 'éèêàùçôîïœ', tl: 'fr' }, en: { n: 'Englisch', st: { 'en-GB': 'Grossbritannien', 'en-US': 'USA' }, z: '', tl: 'en' } };
+const SPR = { es: { n: 'Spanisch', st: { 'es-CO': 'Lateinamerika', 'es-ES': 'Spanien' }, z: 'áéíóúñü¿¡', tl: 'es' }, fr: { n: 'Französisch', st: { 'fr-FR': 'Frankreich', 'fr-CH': 'Schweiz' }, z: 'éèêàùçôîïœ', tl: 'fr' }, en: { n: 'Englisch', st: { 'en-GB': 'Grossbritannien', 'en-US': 'USA' }, z: '', tl: 'en' } };
 const KEY = 'sprachen-v1', GHKEY = 'sprachen-gh', LKEY = 'sprachen-lang', GKEY = 'sprachen-geraet';
 const $ = s => document.querySelector(s), main = $('#main');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -49,7 +49,9 @@ function sprich(t, l) {
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(s), st = speechSynthesis.getVoices(), n = v => v.lang.replace('_', '-');
   u.lang = art; u.rate = langsam ? .6 : .92;
-  const v = st.find(x => n(x) === art && /google|natural|premium|enhanced/i.test(x.name)) || st.find(x => n(x) === art) || st.find(x => n(x).startsWith(l)); if (v) u.voice = v;
+  // Kolumbianische Stimmen sind selten: dann die nächste lateinamerikanische
+  const art2 = art === 'es-CO' ? ['es-CO', 'es-419', 'es-MX', 'es-US', 'es-AR'].find(c => st.some(x => n(x) === c)) || art : art; u.lang = art2;
+  const v = st.find(x => n(x) === art2 && /google|natural|premium|enhanced|siri/i.test(x.name)) || st.find(x => n(x) === art2 && /paulina/i.test(x.name)) || st.find(x => n(x) === art2) || st.find(x => n(x).startsWith(l)); if (v) u.voice = v;
   speechSynthesis.speak(u);
 }
 const ton = (t, l = L) => kannTon ? `<button type="button" class="ton" data-ton="${esc(t)}" data-tl="${l}" aria-label="${esc(t)} anhören">${TON}</button>` : '<span></span>';
@@ -80,7 +82,7 @@ function themenSeite(id) {
   <section class="abschnitt"><h2>${t.karten.length} Wörter</h2><ul class="liste">${t.karten.map(wortZeile).join('')}</ul></section>`);
   if (id && id.startsWith('d-')) return dialog(id.slice(2));
   const g = id === 'grammatik', dl = id === 'dialoge';
-  return seite(`<h1>Themen</h1><p class="soft" style="margin-top:6px">${SPR[L].n}, Niveau ${L === 'en' ? 'B2' : 'A1'}</p><div class="wahl"><button data-geh="themen" aria-pressed="${!g && !dl}">Wortschatz</button><button data-geh="themen/dialoge" aria-pressed="${dl}">Dialoge</button><button data-geh="themen/grammatik" aria-pressed="${g}">Grammatik</button></div>
+  return seite(`<h1>Themen</h1><p class="soft" style="margin-top:6px">${L === 'es' ? 'Lateinamerikanisches Spanisch, Schwerpunkt Kolumbien' : SPR[L].n}, Niveau ${L === 'en' ? 'B2' : 'A1'}</p><div class="wahl"><button data-geh="themen" aria-pressed="${!g && !dl}">Wortschatz</button><button data-geh="themen/dialoge" aria-pressed="${dl}">Dialoge</button><button data-geh="themen/grammatik" aria-pressed="${g}">Grammatik</button></div>
   ${dl ? '<p style="margin-top:16px;max-width:38em">Die andere Person redet, du antwortest laut. Danach hörst du, wie man es sagen kann.</p>' : ''}<ul class="liste">${dl ? INH[L].dialoge.map(x => `<li class="thema"><a href="#themen/d-${x.id}"><strong>${esc(x.t)}</strong></a><span class="fachnr">${doc.g[L + ':d-' + x.id] ? 'Geübt' : x.z.filter(z => z[0] === 'i').length + ' Antworten'}</span></li>`).join('') : g ? INH[L].grammatik.map(x => { const r = doc.g[L + ':' + x.id]; return `<li class="thema"><a href="#themen/g-${x.id}"><strong>${esc(x.t)}</strong></a><span class="fachnr">${r ? r.r + ' von ' + x.ex.length + ' richtig' : x.ex.length + ' Übungen'}</span></li>`; }).join('')
     : INH[L].themen.map(x => { const f = Math.round(100 * fortschritt(x)); return `<li class="thema"><a href="#themen/${x.id}"><strong>${esc(x.t)}</strong><span class="soft">${x.karten.length} Wörter${f ? ', ' + f + ' % gelernt' : ''}</span><span class="balken"><i style="width:${f}%"></i></span></a>${schalter(x)}</li>`; }).join('')}</ul>`);
 }
@@ -124,12 +126,15 @@ function neuSeite() {
     <div class="reihe"><button class="btn" data-vok ${z.length ? '' : 'disabled'}>${mz(z.length, 'Karte', 'Karten')} speichern</button><button class="btn hell" data-vtausch>Seiten tauschen</button><button class="link" data-vzurueck>Zurück zur Eingabe</button></div>`);
   }
   return seite(`<h1>Wörter eintragen</h1><p style="margin-top:8px;max-width:38em">Ein Wort oder Satz pro Zeile. Ohne Übersetzung sucht die Seite eine für dich.</p>
-  <form data-liste><label class="feld" for="liste">Deine Wörter</label><textarea id="liste" autocapitalize="off" spellcheck="false" placeholder="${{ es: 'la bufanda = der Schal\nel paraguas\n¡Qué guay! = Wie cool!', fr: 'le parapluie = der Regenschirm\nla montre\nÇa marche ! = Abgemacht!', en: 'umbrella = Regenschirm\nto procrastinate\nfair enough = na gut' }[L]}">${esc(entwurf.t)}</textarea>
+  <form data-liste><label class="feld" for="liste">Deine Wörter</label><textarea id="liste" autocapitalize="off" spellcheck="false" placeholder="${{ es: 'la bufanda = der Schal\nel paraguas\n¡Qué nota! = Wie cool!', fr: 'le parapluie = der Regenschirm\nla montre\nÇa marche ! = Abgemacht!', en: 'umbrella = Regenschirm\nto procrastinate\nfair enough = na gut' }[L]}">${esc(entwurf.t)}</textarea>
   <p class="feld" id="vonL">Wörter ohne Übersetzung sind auf</p><div class="wahl" role="group" aria-labelledby="vonL"><button type="button" data-von="f" aria-pressed="${entwurf.von === 'f'}">${n}</button><button type="button" data-von="d" aria-pressed="${entwurf.von === 'd'}">Deutsch</button></div>
   <label class="feld" for="quelle">Woher <small>Freiwillig, zum Beispiel «italki» oder ein Buch</small></label><input type="text" id="quelle" value="${esc(entwurf.q)}" maxlength="40">
   <div class="reihe" style="margin-top:20px"><button class="btn">Weiter</button></div></form>
   <p class="soft" style="margin-top:22px;max-width:38em;font-size:15px">Aus Excel oder einem Dokument kannst du zwei Spalten direkt einfügen. Für die Übersetzung geht nur das einzelne Wort an den Dienst MyMemory, trag darum nichts Vertrauliches ein.</p>`);
 }
+// Die Übersetzungshilfe schlägt oft Wörter aus Spanien vor
+const LATAM = { coche: 'carro', zumo: 'jugo', ordenador: 'computador', patata: 'papa', patatas: 'papas', 'teléfono móvil': 'celular', móvil: 'celular', autobús: 'bus', camarero: 'mesero', camarera: 'mesera', conducir: 'manejar', aparcamiento: 'parqueadero', aparcar: 'parquear', fontanero: 'plomero', melocotón: 'durazno', enfadado: 'bravo', coger: 'tomar', vosotros: 'ustedes' };
+const latam = (t, l) => l !== 'es' ? t : t.replace(/teléfono móvil|\p{L}+/giu, w => { const n = LATAM[w.toLowerCase()]; return n ? (/^\p{Lu}/u.test(w) ? n[0].toUpperCase() + n.slice(1) : n) : w; }).replace(/^El (?=\p{Ll}+$)/u, 'el ').replace(/^La (?=\p{Ll}+$)/u, 'la ');
 async function uebersetze(w, von, l) { // zuerst die eigenen Inhalte, dann MyMemory
   const s = K.ohneArtikel(K.flach(w));
   for (const k of Object.values(FEST)) if (k.l === l) {
@@ -140,7 +145,7 @@ async function uebersetze(w, von, l) { // zuerst die eigenen Inhalte, dann MyMem
   const j = await r.json(), t = j && j.responseData && j.responseData.translatedText;
   if (!r.ok || +j.responseStatus !== 200 || !t || /MYMEMORY WARNING|INVALID/i.test(t)) throw new Error('keine');
   const sauber = t.replace(/ß/g, 'ss').trim();
-  return von === 'f' ? { f: w, d: sauber, info: 'Vorschlag aus dem Internet' } : { f: sauber, d: w, info: 'Vorschlag aus dem Internet' };
+  return von === 'f' ? { f: w, d: sauber, info: 'Vorschlag aus dem Internet' } : { f: latam(sauber, l), d: w, info: 'Vorschlag aus dem Internet' };
 }
 function pruefeListe(text, von, q) {
   const vorhanden = new Set(eigene(L).map(k => K.flach(k.f))), l = L;

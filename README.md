@@ -1,6 +1,6 @@
 # Timos Sprachen
 
-Spanisch und Französisch (A1) und Englisch (B2) lernen: https://tline09.github.io/sprachen/
+Lateinamerikanisches Spanisch mit Schwerpunkt Kolumbien und Französisch (A1) und Englisch (B2) lernen: https://tline09.github.io/sprachen/
 
 - **Karteikarten** in fünf Fächern mit wachsenden Abständen (1, 2, 5, 12, 30 Tage)
 - **Lernarten:** Karten, Schnell sprechen (gegen die Uhr), Schreiben, Hören
