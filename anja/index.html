@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://api.github.com https://api.mymemory.translated.net; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#EEF1EE">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Anja lernt">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<title>Anjas Sprachen</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-l="en">
+<div id="app">
+  <header class="kopf">
+    <a class="marke" href="#heute">Anjas Sprachen</a>
+    <button class="sync" id="sync" type="button"><i aria-hidden="true"></i><span id="syncT">Nur auf diesem Gerät</span></button>
+  </header>
+  <div class="reiter" role="group" aria-label="Sprache wählen">
+    <button type="button" data-lang="en" lang="en">English</button>
+    <button type="button" data-lang="es" lang="es">Español</button>
+    <button type="button" data-lang="fr" lang="fr">Français</button>
+  </div>
+  <main id="main" tabindex="-1"></main>
+  <nav class="nav" aria-label="Bereiche">
+    <a href="#heute"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4zM7 7V4h10v3M4 11h16"/></svg>Heute</a>
+    <a href="#spielen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-9L4 4l5 3.5h6L20 4l-1 7v9zM9.5 12v1M14.5 12v1M10.5 16.5h3"/></svg>Spielen</a>
+    <a href="#neu" class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Eintragen</a>
+    <a href="#themen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg>Themen</a>
+    <a href="#mehr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M17 8h3M4 16h3M11 16h9M15 5.5v5M9 13.5v5"/></svg>Mehr</a>
+  </nav>
+</div>
+<div id="lernen" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="profil.js"></script>
+<script src="../inhalt/es.js"></script>
+<script src="../inhalt/fr.js"></script>
+<script src="../inhalt/en.js"></script>
+<script src="../inhalt/sprechen.js"></script>
+<script src="../inhalt/spass.js"></script>
+<script src="../inhalt/mehr-es.js"></script>
+<script src="../inhalt/mehr-fr.js"></script>
+<script src="../inhalt/mehr-en.js"></script>
+<script src="../inhalt/pruefung.js"></script>
+<script src="../inhalt/c1-en.js"></script>
+<script src="persona.js"></script>
+<script src="../kern.js"></script>
+<script src="../spass.js"></script>
+<script src="../lernplan.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

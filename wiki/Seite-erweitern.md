@@ -22,7 +22,7 @@ Für eigene Wörter und Themen reicht die Seite selbst, siehe [Wörter und Theme
 
 1. Datei auf GitHub öffnen und auf den Stift klicken.
 2. Ändern und mit **Commit changes** speichern.
-3. In `sw.js` die Nummer erhöhen, zum Beispiel `sprachen-7` auf `sprachen-8`.
+3. In `sw.js` die Nummer erhöhen, zum Beispiel `sprachen-8` auf `sprachen-9`.
 4. Nach 1 bis 2 Minuten ist es online.
 
 ## Neues Thema mit Wörtern
@@ -75,6 +75,19 @@ In `inhalt/es.js` bei `grammatik: [`. `___` ist die Lücke, danach zuerst die ri
   tab: [['', 'Spalte 1'], ['yo', 'soy']],
   ex: [['Yo ___ suizo.', 'soy', 'estoy', 'es']] },
 ```
+
+## Version für eine zweite Person
+
+Unter `anja/` liegt eine eigene Version: https://tline09.github.io/sprachen/anja/. Sie teilt sich Aussehen, Spiele und Inhalte mit der Hauptseite. Fortschritt und Wörter sind getrennt, der Abgleich schreibt in `anja.json`.
+
+| Datei | Inhalt |
+|---|---|
+| `anja/profil.js` | Name, Startsprache, erste Themen, Prüfungsziel |
+| `anja/persona.js` | passt Namen und weibliche Formen in den Sätzen an |
+| `inhalt/c1-en.js` | Englisch C1 und Prüfungsübungen, nur in dieser Version geladen |
+| `anja/sw.js` | eigener Offline-Betrieb, Nummer bei Änderungen ebenfalls erhöhen |
+
+Übungen zum Tippen haben `art: 'luecken'`. Hinter der Frage steht eine Liste aller richtigen Antworten, die erste wird als Lösung gezeigt.
 
 ## Häufigster Fehler
 

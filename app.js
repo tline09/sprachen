@@ -1,7 +1,7 @@
 'use strict';
 const K = window.KERN, INH = window.INHALT, FEST = K.themen(INH);
 const SPR = { es: { n: 'Spanisch', st: { 'es-CO': 'Kolumbien', 'es-MX': 'Mexiko' }, z: 'áéíóúñü¿¡', tl: 'es' }, fr: { n: 'Französisch', st: { 'fr-FR': 'Frankreich', 'fr-CH': 'Schweiz' }, z: 'éèêàùçôîïœ', tl: 'fr' }, en: { n: 'Englisch', st: { 'en-US': 'USA', 'en-GB': 'Grossbritannien' }, z: '', tl: 'en' } };
-const KEY = 'sprachen-v1', GHKEY = 'sprachen-gh', LKEY = 'sprachen-lang', GKEY = 'sprachen-geraet';
+const KEY = PV + 'v1', GHKEY = PV + 'gh', LKEY = PV + 'lang', GKEY = PV + 'geraet';
 const $ = s => document.querySelector(s), main = $('#main');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const laden = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
@@ -9,7 +9,7 @@ const merken = (k, v) => { try { v == null ? localStorage.removeItem(k) : localS
 const mz = (n, eins, viele) => n + ' ' + (n === 1 ? eins : viele);
 
 let doc = K.misch(laden(KEY, null), null);
-let L = laden(LKEY, 'es'); if (!SPR[L]) L = 'es';
+let L = laden(LKEY, PRO.start || 'es'); if (!SPR[L]) L = 'es';
 let geraet = laden(GKEY, null); if (!geraet) { geraet = 'g' + Math.random().toString(36).slice(2, 8); merken(GKEY, geraet); }
 const set = (k, d) => doc.s[k] === undefined ? d : doc.s[k];
 function speichern() { if (!merken(KEY, doc)) toast('Speicher voll oder gesperrt. Bitte Sicherung machen.'); ghBald(); }
@@ -22,7 +22,7 @@ const START = ['ferien', 'smalltalk'], START_EN = ['alltagus'];
 const gruppen = l => { const T = INH[l].themen, G = (INH[l].gruppen || []).map(g => ({ t: g.t, d: g.d, th: g.ids.map(i => T.find(x => x.id === i)).filter(Boolean) })), drin = new Set(G.flatMap(g => g.th)), rest = T.filter(x => !drin.has(x)); return rest.length ? G.concat({ t: 'Weitere', d: 'Neu dazugekommen', th: rest }) : G; };
 const naechstesThema = l => gruppen(l).flatMap(g => g.th).find(t => !aktiv(l, t.id) && fortschritt(t) < .3);
 const offeneGruppen = {};
-const aktiv = (l, t) => { const a = doc.a[l + ':' + t]; return a ? !!a.on : (l === 'en' ? START_EN : START).includes(t); };
+const aktiv = (l, t) => { const a = doc.a[l + ':' + t]; return a ? !!a.on : ((PRO.erste && PRO.erste[l]) || (l === 'en' ? START_EN : START)).includes(t); };
 const eigene = l => Object.entries(doc.w).filter(([, w]) => !w.del && w.l === l).map(([id, w]) => ({ id, l, f: w.f, d: w.d, x: w.x || '', q: w.q || '', c: w.c || 0, eigen: true }));
 function karten(l) { // eigene Wörter plus eingeschaltete Themen, ohne Doppelte
   const e = eigene(l).sort((a, b) => a.c - b.c), da = new Set(e.map(k => K.flach(k.f)));
@@ -76,15 +76,15 @@ function heute() {
   <div class="mehrarten"><span>Oder nur:</span> <button data-los="${n ? 'karte' : 'extra'}">Karten</button>${n ? '<button data-los="sprechen">Sprechen</button><button data-los="schreiben">Schreiben</button>' : ''}</div>
   <div class="regal"><div class="blase" hidden aria-live="polite"></div><button class="tinto" data-kater aria-label="Kater Tinto, antippen">${kater(!n && da)}</button>
   <ol class="kasten" aria-label="Karteikasten mit fünf Fächern">${faecher.map((f, i) => { const c = s.fach[i + 1]; return `<li class="fach"><div class="stapel${c ? '' : ' leer'}" style="height:${c ? Math.round(38 + 42 * Math.sqrt(c / max)) : 34}px"><b><span class="sr">Fach ${i + 1}: </span>${c}<span class="sr"> Karten</span></b></div><div class="front"><b>Fach ${i + 1}</b>${f}</div></li>`; }).join('')}</ol></div></section>
-  ${seite(`${nt ? `<div class="hinweis" style="margin-bottom:30px"><p><strong>Zeit für neue Wörter.</strong> Als Nächstes auf deinem Lernweg: «${esc(nt.t)}».</p><button class="btn klein" data-aktiv="${nt.id}">Thema hinzufügen</button></div>` : ''}<div class="zwei-sp"><section class="block"><div class="reise">${reiseKurz()}</div>${missionHeute()}
+  ${seite(`${nt ? `<div class="hinweis" style="margin-bottom:30px"><p><strong>Zeit für neue Wörter.</strong> Als Nächstes auf deinem Lernweg: «${esc(nt.t)}».</p><button class="btn klein" data-aktiv="${nt.id}">Thema hinzufügen</button></div>` : ''}${zielKarte()}<div class="zwei-sp"><section class="block"><div class="reise">${reiseKurz()}</div>${missionHeute()}
   <h2>Diese Woche</h2><ul class="woche">${['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map((t, i) => { const c = gelernt(K.plus(mo, i), L); return `<li class="${c ? 'ja' : ''}${i === wd ? ' heute' : ''}"><span>${c || ''}</span>${t}</li>`; }).join('')}</ul><p class="soft" style="margin-top:8px">Gelernte Karten pro Tag. Pausen sind erlaubt.</p></section>
   <section class="block"><h2>Heute zum Hören und Reden</h2><ul class="liste" style="margin:0 0 30px">${gs ? `<li class="thema"><a href="#spielen/${gs.id}"><strong lang="${L}">${esc(gs.t)}</strong><span class="soft">Geschichte mit Tinto</span></a></li>` : ''}<li class="thema"><a href="#themen/d-${dlg.id}"><strong>${esc(dlg.t)}</strong><span class="soft">Dialog, du antwortest</span></a></li></ul>
-  <h2>Für deine italki-Lektion</h2><ul class="fragen">${thema.q.slice(0, 3).map(q => `<li lang="${L}">${esc(q)}${ton(q)}</li>`).join('')}</ul>
-  <div class="reihe"><button class="btn klein hell" data-lehr>Notizen für die Lektion kopieren</button><a class="btn klein hell" href="#neu/italki">Neue Wörter eintragen</a></div>
+  <h2>${PRO.lektion}</h2><ul class="fragen">${thema.q.slice(0, 3).map(q => `<li lang="${L}">${esc(q)}${ton(q)}</li>`).join('')}</ul>
+  <div class="reihe"><button class="btn klein hell" data-lehr>Notizen für die Lektion kopieren</button><a class="btn klein hell" href="#neu/lektion">Neue Wörter eintragen</a></div>
   ${gh ? '' : '<div class="hinweis" style="margin-top:28px"><p><strong>Noch nur auf diesem Gerät.</strong> Mit dem Abgleich hast du alles überall.</p><a class="btn klein" href="#mehr">Abgleich einrichten</a></div>'}</section></div>`)}`;
 }
 const fortschritt = t => t.karten.reduce((s, k) => s + Math.min(3, doc.p[k.id] && doc.p[k.id].b || 0), 0) / (3 * t.karten.length);
-const kopfThemen = s => `<div class="seite"><h1>Themen</h1><p class="soft" style="margin-top:6px">${L === 'es' ? 'Spanisch aus Kolumbien und Mexiko' : L === 'en' ? 'Amerikanisches Englisch' : SPR[L].n}, Niveau ${L === 'en' ? 'B1 bis B2' : 'A1 bis A2'}</p><div class="wahl">${[['themen', 'Wörter'], ['themen/grammatik', 'Grammatik'], ['themen/klang', 'Aussprache'], ['themen/pruefung', 'Prüfung']].map(([h, t]) => `<button data-geh="${h}" aria-pressed="${h === (s ? 'themen/' + s : 'themen')}">${t}</button>`).join('')}</div>`;
+const kopfThemen = s => `<div class="seite"><h1>Themen</h1><p class="soft" style="margin-top:6px">${L === 'es' ? 'Spanisch aus Kolumbien und Mexiko' : L === 'en' ? 'Amerikanisches Englisch' : SPR[L].n}, Niveau ${L === 'en' ? PRO.niveauEn || 'B1 bis B2' : 'A1 bis A2'}</p><div class="wahl">${[['themen', 'Wörter'], ['themen/grammatik', 'Grammatik'], ['themen/klang', 'Aussprache'], ['themen/pruefung', 'Prüfung']].map(([h, t]) => `<button data-geh="${h}" aria-pressed="${h === (s ? 'themen/' + s : 'themen')}">${t}</button>`).join('')}</div>`;
 function themenSeite(id) {
   if (id === 'pruefung') return pruefungListe();
   if (id && id.startsWith('p-')) { const [x, nr] = id.slice(2).split('/'); return pruefungSeite(x, nr); }
@@ -149,7 +149,7 @@ function neuSeite() {
   return seite(`<h1>Wörter eintragen</h1><p style="margin-top:8px;max-width:38em">Ein Wort oder Satz pro Zeile. Ohne Übersetzung sucht die Seite eine für dich.</p>
   <form data-liste><label class="feld" for="liste">Deine Wörter</label><textarea id="liste" autocapitalize="off" spellcheck="false" placeholder="${{ es: 'la bufanda = der Schal\nel paraguas\n¡Qué nota! = Wie cool!', fr: 'le parapluie = der Regenschirm\nla montre\nÇa marche ! = Abgemacht!', en: 'umbrella = Regenschirm\nto procrastinate\nfair enough = na gut' }[L]}">${esc(entwurf.t)}</textarea>
   <p class="feld" id="vonL">Wörter ohne Übersetzung sind auf</p><div class="wahl" role="group" aria-labelledby="vonL"><button type="button" data-von="f" aria-pressed="${entwurf.von === 'f'}">${n}</button><button type="button" data-von="d" aria-pressed="${entwurf.von === 'd'}">Deutsch</button></div>
-  <label class="feld" for="quelle">Thema <small>Freiwillig. Neuer Name = neues Thema, zum Beispiel «Backen» oder «italki»</small></label><input type="text" id="quelle" list="themenliste" value="${esc(entwurf.q)}" maxlength="40" autocomplete="off"><datalist id="themenliste">${eigeneThemen(L).map(x => `<option value="${esc(x.t)}">`).join('')}</datalist>
+  <label class="feld" for="quelle">Thema <small>Freiwillig. Neuer Name = neues Thema, zum Beispiel «Backen» oder «${PRO.quelle}»</small></label><input type="text" id="quelle" list="themenliste" value="${esc(entwurf.q)}" maxlength="40" autocomplete="off"><datalist id="themenliste">${eigeneThemen(L).map(x => `<option value="${esc(x.t)}">`).join('')}</datalist>
   <div class="reihe" style="margin-top:20px"><button class="btn">Weiter</button></div></form>
   <p class="soft" style="margin-top:22px;max-width:38em;font-size:15px">Aus Excel oder einem Dokument kannst du zwei Spalten direkt einfügen. Für die Übersetzung geht nur das einzelne Wort an den Dienst MyMemory, trag darum nichts Vertrauliches ein.</p>`);
 }
@@ -216,7 +216,7 @@ function aendern(id) {
 const wahl = (k, d, o) => `<div class="wahl" role="group">${o.map(([v, t]) => `<button data-set="${k}" data-v="${esc(v)}" aria-pressed="${set(k, d) === v}">${t}</button>`).join('')}</div>`;
 function mehr() {
   return seite(`<h1>Mehr</h1><section class="mehr-bl" style="border:0"><h2>Abgleich zwischen Geräten</h2>${gh ? `<p style="margin-top:8px">Verbunden mit <strong>${esc(gh.repo)}</strong>, Datei <strong>${esc(gh.file)}</strong>.</p><p class="soft" id="ghMsg" role="status">${esc(ghText)}</p><div class="reihe"><button class="btn klein" data-gh="sync">Jetzt abgleichen</button><button class="link" data-gh="aus">Trennen</button></div>`
-    : `<p style="margin-top:8px;max-width:38em">Deine Wörter liegen in deinem privaten Repo «sprachen-daten». Dafür brauchst du einen eigenen Schlüssel.</p><ol style="margin-top:10px"><li><a href="https://github.com/settings/personal-access-tokens/new?name=sprachen&description=Abgleich+Timos+Sprachen&contents=write" target="_blank" rel="noopener">Schlüssel auf GitHub erstellen</a></li><li>Bei «Repository access»: «Only select repositories», dann <strong>sprachen-daten</strong> wählen</li><li>Bei «Permissions»: «Contents» auf <strong>Read and write</strong></li><li>Schlüssel kopieren und hier einfügen, auf jedem Gerät einmal</li></ol><form data-ghform><label class="feld">Schlüssel <small>Beginnt mit github_pat_ und bleibt auf diesem Gerät</small><input type="password" name="token" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label class="feld">Repo<input type="text" name="repo" value="tline09/sprachen-daten" autocapitalize="off" spellcheck="false"></label><p id="ghMsg" role="status" class="soft"></p><div class="reihe"><button class="btn klein">Verbinden</button></div></form>`}</section>
+    : `<p style="margin-top:8px;max-width:38em">Deine Wörter liegen in deinem privaten Repo «sprachen-daten». Dafür brauchst du einen eigenen Schlüssel.</p><ol style="margin-top:10px"><li><a href="https://github.com/settings/personal-access-tokens/new?name=sprachen-${PRO.name.toLowerCase()}&description=Abgleich+Sprachen+${PRO.name}&contents=write" target="_blank" rel="noopener">Schlüssel auf GitHub erstellen</a></li><li>Bei «Repository access»: «Only select repositories», dann <strong>sprachen-daten</strong> wählen</li><li>Bei «Permissions»: «Contents» auf <strong>Read and write</strong></li><li>Schlüssel kopieren und hier einfügen, auf jedem Gerät einmal</li></ol><form data-ghform><label class="feld">Schlüssel <small>Beginnt mit github_pat_ und bleibt auf diesem Gerät</small><input type="password" name="token" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label class="feld">Repo<input type="text" name="repo" value="tline09/sprachen-daten" autocapitalize="off" spellcheck="false"></label><p id="ghMsg" role="status" class="soft"></p><div class="reihe"><button class="btn klein">Verbinden</button></div></form>`}</section>
   <section class="mehr-bl"><h2>Lernen</h2><p class="feld">Karten pro Runde</p>${wahl('menge', 10, [[5, '5'], [10, '10'], [20, '20'], [40, '40']])}<p class="feld">Neue Themenwörter pro Tag und Sprache</p>${wahl('neu', 10, [[5, '5'], [10, '10'], [20, '20']])}<p class="feld">Töne bei richtig und falsch</p>${wahl('toene', 1, [[1, 'Ja'], [0, 'Nein']])}<p class="feld">Zeit beim Sprechen</p>${wahl('sek', 5, [[8, '8 Sek.'], [5, '5 Sek.'], [3, '3 Sek.']])}<p class="feld">Vorderseite der Karte</p>${wahl('dir', 'mix', [['mix', 'Gemischt'], ['f', 'Fremdsprache'], ['d', 'Deutsch']])}${kannTon ? `<p class="feld">Wort automatisch vorlesen</p>${wahl('auto', 1, [[1, 'Ja'], [0, 'Nein']])}<p class="feld">Aussprache ${SPR[L].n}</p>${wahl('st-' + L, Object.keys(SPR[L].st)[0], Object.entries(SPR[L].st))}` : ''}</section>
   <section class="mehr-bl"><h2>So funktionieren die Fächer</h2><p style="margin-top:8px;max-width:38em">Gewusst: Die Karte rückt ein Fach weiter und kommt später wieder. Nicht gewusst: Sie geht zurück ins Fach 1. So übst du oft, was noch nicht sitzt, und selten, was du schon kannst. Tippe zweimal auf den Lautsprecher, um ein Wort langsam zu hören.</p></section>
   <section class="mehr-bl"><h2>Als App aufs Handy</h2><ol style="margin-top:8px"><li>iPhone: Seite in Safari öffnen, auf «Teilen» tippen, dann «Zum Home-Bildschirm».</li><li>Android: Seite in Chrome öffnen, Menü mit den drei Punkten, dann «App installieren».</li><li>App öffnen und den Schlüssel unter «Mehr» einmal eintragen.</li></ol></section>
@@ -310,7 +310,7 @@ async function ghSync() {
   ghBusy = false; if (gh) punkt(ok ? 'ok' : 'err', t); else punkt('', '');
   if (ghNochmal) { ghNochmal = false; ghBald(); }
 }
-function verbinde(repo, token) { gh = { repo, token, file: 'sprachen.json' }; merken(GHKEY, gh); male(); ghSync(); }
+function verbinde(repo, token) { gh = { repo, token, file: PRO.datei }; merken(GHKEY, gh); male(); ghSync(); }
 
 // ---------- Navigation und Ereignisse ----------
 const SEITEN = { heute, spielen: spielenSeite, themen: themenSeite, neu: neuSeite, woerter: id => id ? aendern(id) : woerter(), mehr };
@@ -319,7 +319,7 @@ function male() {
   const [a, b] = route(); document.body.dataset.l = L;
   document.querySelectorAll('.reiter button').forEach(x => x.setAttribute('aria-pressed', x.dataset.lang === L));
   document.querySelectorAll('.nav a').forEach(x => x.getAttribute('href') === '#' + (a === 'woerter' ? 'themen' : a === 'themen' && /^d-/.test(b || '') ? 'spielen' : a) ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
-  if (a === 'neu' && b && !entwurf.zeilen) { const t = b === 'italki' ? { t: 'italki' } : themaVon(L, b); if (t) entwurf.q = t.t; }
+  if (a === 'neu' && b && !entwurf.zeilen) { const t = b === 'lektion' ? { t: PRO.quelle } : themaVon(L, b); if (t) entwurf.q = t.t; }
   main.innerHTML = SEITEN[a](b);
 }
 function geh(h, gleich) { if (location.hash === '#' + h || (gleich && route()[0] === h)) { male(); scrollTo(0, 0); } else location.hash = h; }
@@ -352,8 +352,8 @@ document.addEventListener('click', async e => {
   if (d.set) { const v = /^\d+$/.test(d.v) ? +d.v : d.v; setze(d.set, v); const y = scrollY; male(); scrollTo(0, y); const b = $(`[data-set="${d.set}"][data-v="${d.v}"]`); if (b) b.focus({ preventScroll: true }); return; }
   if (d.gh === 'sync') return ghSync();
   if (d.gh === 'aus') { gh = null; merken(GHKEY, null); punkt('', ''); male(); return; }
-  if (d.sich === 'json') return datei('sprachen-sicherung-' + K.tag() + '.json', JSON.stringify(doc), 'application/json');
-  if (d.sich === 'csv') { const c = s => '"' + String(s || '').replace(/^([=+@-])/, "'$1").replace(/"/g, '""') + '"'; return datei('sprachen-woerter-' + L + '.csv', '\ufeff' + [['Wort', 'Deutsch', 'Beispiel', 'Fach']].concat(karten(L).map(k => [k.f, k.d, k.x, doc.p[k.id] && doc.p[k.id].b || 'neu'])).map(r => r.map(c).join(';')).join('\r\n'), 'text/csv'); }
+  if (d.sich === 'json') return datei(PV + 'sicherung-' + K.tag() + '.json', JSON.stringify(doc), 'application/json');
+  if (d.sich === 'csv') { const c = s => '"' + String(s || '').replace(/^([=+@-])/, "'$1").replace(/"/g, '""') + '"'; return datei(PV + 'woerter-' + L + '.csv', '\ufeff' + [['Wort', 'Deutsch', 'Beispiel', 'Fach']].concat(karten(L).map(k => [k.f, k.d, k.x, doc.p[k.id] && doc.p[k.id].b || 'neu'])).map(r => r.map(c).join(';')).join('\r\n'), 'text/csv'); }
   if (d.z) { const i = $('#tipp'), p = i.selectionStart; i.value = i.value.slice(0, p) + d.z + i.value.slice(i.selectionEnd); i.focus(); i.setSelectionRange(p + 1, p + 1); return; }
   if (!runde) return;
   if (d.ende !== undefined) return schliesse(); if (d.nochmal !== undefined) { const a = runde.modus; schliesse(); setTimeout(() => los(a), 120); return; }

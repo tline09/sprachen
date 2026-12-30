@@ -6,6 +6,7 @@ Lateinamerikanisches Spanisch mit Schwerpunkt Kolumbien und Mexiko und Französi
 - **Lernarten:** Karten, Schnell sprechen (gegen die Uhr), Schreiben, Hören
 - **Lernweg** mit rund 100 Themen und gegen 2000 Wörtern und Sätzen
 - **Prüfungsvorbereitung** für DELE, DELF, fide, B2 First und TOEFL, dazu eigene Gruppen und Ansicht nach Niveau
+- **Zweite Version** mit Englisch C1 und Prüfungsziel: https://tline09.github.io/sprachen/anja/
 - **5-Minuten-Runde und Spiele:** Paare, Blitz, Satz bauen, Gutes Ohr. Jede Runde bringt Kater Tinto auf seiner Reise weiter
 - **Geschichten** mit Tinto zum Hören und Lesen, **Aussprache** mit Hörtest und eigener Aufnahme (wird nicht gespeichert)
 - **Dialoge** für Ferien und Smalltalk, Gesprächsfragen für italki, Grammatik mit Übungen
