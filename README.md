@@ -30,4 +30,4 @@ Kein Build-Schritt. Änderungen auf `main` sind nach etwa einer Minute online. S
 
 ## Stimmen
 
-Die Aufnahmen in `ton/` sind künstlich erzeugt: Englisch und Französisch mit [Kokoro](https://github.com/hexgrad/kokoro) (Apache 2.0, französische Stimme auf Basis des SIWIS-Korpus, CC BY 4.0), Spanisch mit der mexikanischen Piper-Stimme «claude» (Apache 2.0).
+Die Aufnahmen in `ton/` sind künstlich erzeugt: mit [Kokoro](https://github.com/hexgrad/kokoro) (Apache 2.0, französische Stimme auf Basis des SIWIS-Korpus, CC BY 4.0). Spanisch läuft mit lateinamerikanischer Aussprache.
