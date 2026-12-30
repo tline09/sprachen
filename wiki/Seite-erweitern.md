@@ -7,6 +7,7 @@ Für eigene Wörter und Themen reicht die Seite selbst, siehe [Wörter und Theme
 | Datei | Inhalt |
 |---|---|
 | `inhalt/es.js`, `fr.js`, `en.js` | Themen mit Wörtern, Grammatik |
+| `inhalt/start.js` | Einstieg für Timo: Zahlen und die wichtigsten Verben |
 | `inhalt/mehr-es.js`, `mehr-fr.js`, `mehr-en.js` | Ausbau: weitere Themen, Grammatik bis A2, Geschichten, Dialoge und der Lernweg |
 | `inhalt/sprechen.js` | Ferien, Smalltalk, Kolumbien, Mexiko, Dialoge |
 | `inhalt/spass.js` | Geschichten, Aussprache, Reise, Missionen |
@@ -22,7 +23,7 @@ Für eigene Wörter und Themen reicht die Seite selbst, siehe [Wörter und Theme
 
 1. Datei auf GitHub öffnen und auf den Stift klicken.
 2. Ändern und mit **Commit changes** speichern.
-3. In `sw.js` die Nummer erhöhen, zum Beispiel `sprachen-13` auf `sprachen-14`.
+3. In `sw.js` die Nummer erhöhen, zum Beispiel `sprachen-14` auf `sprachen-15`.
 4. Nach 1 bis 2 Minuten ist es online.
 
 ## Neues Thema mit Wörtern

@@ -31,6 +31,21 @@
     }
     return alle;
   }
+  // Zahlen in Worten für den Zahlentrainer. ort 'ch': septante, huitante, nonante
+  const ES = 'cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte veintiuno veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete veintiocho veintinueve'.split(' ');
+  const ES10 = ['', '', '', 'treinta', 'cuarenta', 'cincuenta', 'sesenta', 'setenta', 'ochenta', 'noventa'], ES100 = ['', 'ciento', 'doscientos', 'trescientos', 'cuatrocientos', 'quinientos', 'seiscientos', 'setecientos', 'ochocientos', 'novecientos'];
+  const FR = 'zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize dix-sept dix-huit dix-neuf'.split(' '), FR10 = ['', '', 'vingt', 'trente', 'quarante', 'cinquante', 'soixante', 'septante', 'huitante', 'nonante'];
+  function zahlWort(l, n, ort) {
+    if (n === 1000) return l === 'es' ? 'mil' : 'mille';
+    const h = Math.floor(n / 100), r = n % 100, z = Math.floor(n / 10), e = n % 10;
+    if (l === 'es') { if (n === 100) return 'cien'; if (h) return ES100[h] + (r ? ' ' + zahlWort(l, r) : ''); return n < 30 ? ES[n] : ES10[z] + (e ? ' y ' + ES[e] : ''); }
+    if (h) return (h > 1 ? FR[h] + ' ' : '') + (h > 1 && !r ? 'cents' : 'cent') + (r ? ' ' + zahlWort(l, r, ort) : '');
+    if (n < 20) return FR[n];
+    if (ort !== 'ch' && z === 7) return n === 71 ? 'soixante et onze' : 'soixante-' + FR[n - 60];
+    if (ort !== 'ch' && z > 7) return n === 80 ? 'quatre-vingts' : 'quatre-vingt-' + FR[n - 80];
+    return FR10[z] + (e === 1 ? ' et un' : e ? '-' + FR[e] : '');
+  }
+  const zahlen = stufe => Array.from({ length: 1001 }, (_, i) => i).filter(n => stufe === 0 ? n <= 20 : stufe === 1 ? n >= 11 && n <= 100 : n > 100 && (n % 100 === 0 || n % 13 === 3));
   // Vertonte Texte: gleicher Text ergibt immer den gleichen Dateinamen (siehe werkzeug/)
   const tonText = t => t.replace(/\([^)]*\)/g, '').replace(/\+ (Verb|Nomen)/g, '').replace(/\.\.\./g, ' ').replace(/[«»]/g, '').replace(/\s+/g, ' ').trim();
   function tonName(t) {
@@ -66,6 +81,6 @@
     const rest = m[2].split(/\t+|\s*[|;]\s*/);
     return { a: m[1].trim(), b: rest[0].trim(), x: (rest[1] || '').trim() };
   }
-  g.KERN = { tonText, tonName, TAGE, tag, plus, putz, flach, ohneArtikel, pruefe, themen, leer, misch, text, note, zerlege };
+  g.KERN = { zahlWort, zahlen, tonText, tonName, TAGE, tag, plus, putz, flach, ohneArtikel, pruefe, themen, leer, misch, text, note, zerlege };
   if (typeof module !== 'undefined') module.exports = g.KERN;
 })(typeof window !== 'undefined' ? window : globalThis);

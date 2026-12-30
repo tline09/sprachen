@@ -15,5 +15,7 @@ function lauf(dateien, en) {
     N.pruefungen.forEach(p => p.auf.forEach(a => [a.art === 'hoeren' || a.hoer ? a.x : '', a.m || ''].forEach(x => (x.match(/[^.!?\n]+[.!?]*/g) || []).map(s => s.trim()).filter(s => /\p{L}|\d/u.test(s)).forEach(rein))));
   }
 }
-lauf(BASIS, 'en-US'); lauf([...BASIS, 'inhalt/c1-en', 'anja/britisch', 'anja/persona', 'inhalt/b2-es', 'inhalt/b2-fr'], 'en-GB');
+lauf([...BASIS, 'inhalt/start'], 'en-US');
+for (const l of ['es', 'fr']) for (const ort of l === 'fr' ? ['', 'ch'] : ['']) for (const st of [0, 1, 2]) for (const n of K.zahlen(st)) { const t = K.zahlWort(l, n, ort); aus[l][K.tonName(t)] = t; }
+ lauf([...BASIS, 'inhalt/c1-en', 'anja/britisch', 'anja/persona', 'inhalt/b2-es', 'inhalt/b2-fr'], 'en-GB');
 fs.writeFileSync(__dirname + '/texte.json', JSON.stringify(aus)); for (const k in aus) console.log(k, Object.keys(aus[k]).length, Object.values(aus[k]).join('').length);

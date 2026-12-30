@@ -42,7 +42,7 @@ function spielenSeite(id) {
   const tat = (a, t, u, r) => `<li><button class="spiel" ${a}><strong>${t}</strong><span>${u}</span>${r ? `<em>${r}</em>` : ''}</button></li>`, zeile = (h, t, u, n) => `<li class="thema"><a href="#${h}"><strong>${t}</strong><span class="soft">${u}</span></a><span class="fachnr">${n}</span></li>`, p = rekord('paare'), b = rekord('blitz');
   return seite(`<h1>Üben</h1><p class="soft" style="margin-top:6px">Such dir aus, worauf du Lust hast.</p>
   <h2 class="zw">Wörter</h2><ul class="spiele drei">${tat('data-los="karte"', 'Karten', 'Umdrehen')}${tat('data-los="sprechen"', 'Sprechen', 'Laut sagen')}${tat('data-los="schreiben"', 'Schreiben', 'Eintippen')}</ul>
-  <h2 class="zw">Spiele</h2><ul class="spiele">${tat('data-spiel="paare"', 'Paare', 'Was gehört zusammen?', p ? 'Rekord: ' + p + ' Sek.' : '')}${tat('data-spiel="blitz"', 'Blitz', 'Richtig oder falsch?', b ? 'Rekord: ' + b : '')}${tat('data-spiel="satz"', 'Satz bauen', 'Wörter ordnen')}${kannTon ? tat('data-spiel="ohr"', 'Hören', 'Was hast du gehört?') : ''}</ul>
+  <h2 class="zw">Spiele</h2><ul class="spiele">${tat('data-spiel="paare"', 'Paare', 'Was gehört zusammen?', p ? 'Rekord: ' + p + ' Sek.' : '')}${tat('data-spiel="blitz"', 'Blitz', 'Richtig oder falsch?', b ? 'Rekord: ' + b : '')}${tat('data-spiel="satz"', 'Satz bauen', 'Wörter ordnen')}${kannTon ? tat('data-spiel="ohr"', 'Hören', 'Was hast du gehört?') : ''}${kannTon && L !== 'en' ? tat('data-spiel="zahl"', 'Zahlen', 'Hören und tippen, ' + ZBIS[zahlStufe()]) : ''}</ul>
   <h2 class="zw">Lesen, reden, verstehen</h2><ul class="liste">${zeile('spielen/geschichten', 'Geschichten', 'Kurz und lustig, zum Anhören', zaehl(G.filter(g => doc.g[L + ':' + g.id]).length, G.length, 'gelesen'))}${zeile('spielen/dialoge', 'Dialoge', 'Gespräche laut mitspielen', zaehl(D.filter(x => doc.g[L + ':d-' + x.id]).length, D.length, 'geübt'))}${zeile('themen/grammatik', 'Grammatik', 'Kurz erklärt, mit Übungen', INH[L].grammatik.length)}${zeile('themen/klang', 'Aussprache', 'Schwierige Laute hören und nachsprechen', INH[L].klang.length)}${INH[L].pruefungen.length ? zeile('themen/pruefung', 'Prüfung', 'Üben für ein Sprachdiplom', INH[L].pruefungen.length) : ''}</ul>`);
 }
 
@@ -94,6 +94,7 @@ function vorrat(min) { // zuerst Gelerntes, dann Karten aus dem Kasten, dann der
 const kacheln = s => s.split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).map(w => w.replace(/^[¿¡«"]+|[.,;:!?…»"]+$/gu, ''));
 const satzOk = k => { if (!k.x || /[–=]/.test(k.x)) return false; const n = kacheln(k.x).length; return n >= 3 && n <= 8; };
 function falsche(k, n, feld) { const gleich = K.flach(k[feld]); return eindeutig(wuerfle(Object.values(FEST).filter(x => x.l === L && x.id !== k.id && K.flach(x[feld]) !== gleich && K.flach(x.d) !== K.flach(k.d) && Math.abs(x[feld].length - k[feld].length) < 14))).slice(0, n).map(x => feld === 'd' ? kurzD(x) : x.f); }
+const ZBIS = ['bis 20', 'bis 100', 'bis 1000'], zahlStufe = () => Math.min(2, (doc.g[L + ':zs'] || { r: 0 }).r);
 function starteSpiel(art) {
   stopp(); let schritte = [], rang = null;
   if (art === 'mix') {
@@ -106,6 +107,10 @@ function starteSpiel(art) {
   else if (art === 'satz') schritte = wuerfle(vorrat(30).filter(satzOk)).slice(0, 6).map(k => ({ a: 'satz', k }));
   else if (art === 'ohr') schritte = wuerfle(vorrat(10)).slice(0, 10).map(k => ({ a: 'ohr', k }));
   else if (art === 'blitz') schritte = [{ a: 'blitz', v: wuerfle(vorrat(20)) }];
+  else if (art === 'zahl') { // hören und tippen, sehen und sagen
+    const ort = L === 'fr' && set('st-fr', 'fr-FR') === 'fr-CH' ? 'ch' : '';
+    schritte = wuerfle(K.zahlen(zahlStufe())).slice(0, 10).map((n, i) => ({ a: i % 3 === 2 ? 'sag' : 'zahl', k: { id: 'z' + n, l: L, f: K.zahlWort(L, n, ort), d: String(n) } }));
+  }
   if (!schritte.length) return toast('Schalte zuerst ein Thema ein.');
   sp = { art, l: L, schritte, i: 0, ges: schritte.length, gut: 0, falsch: 0, rang, t0: Date.now(), patzer: new Set() };
   $('#app').inert = true; $('#lernen').hidden = false; document.body.style.overflow = 'hidden'; history.pushState({ lernen: 1 }, '', location.href); schritt();
@@ -118,7 +123,7 @@ function schritt() {
   if (S.a === 'paare') { S.li = wuerfle(S.ks); S.re = wuerfle(S.ks); S.weg = new Set(); }
   if (S.a === 'blitz') { S.n = -1; S.punkte = 0; S.ende = Date.now() + 60000; blitzNeu(); spUhr = setInterval(() => { const r = Math.ceil((S.ende - Date.now()) / 1000), e = $('#bz'); if (r <= 0) { sp.punkte = S.punkte; sp.i++; return schritt(); } if (e) e.textContent = r; }, 200); }
   malSpiel();
-  if (S.a === 'ohr' || S.a === 'neu') sag(S.k.f);
+  if (S.a === 'ohr' || S.a === 'neu' || S.a === 'zahl') sag(S.k.f);
   if (S.a === 'sag') spUhr = setTimeout(sagAuf, 1000 * set('sek', 5));
 }
 const sag = t => { letzterTon = ''; if (kannTon) sprich(t, sp ? sp.l : L); };
@@ -129,6 +134,7 @@ function malSpiel() {
   let m = '', f = '';
   if (S.a === 'neu') { m = karte('Neues Wort', `<span class="gross" lang="${L}">${esc(S.k.f)}</span><span class="de">${esc(S.k.d)}</span>${S.k.x ? `<span class="bsp" lang="${L}">${esc(S.k.x)}</span>` : ''}`); f = '<button class="voll" data-spw>Alles klar</button>'; }
   if (S.a === 'wahl' || S.a === 'ohr') { m = karte(S.a === 'ohr' ? 'Was hast du gehört?' : S.feld === 'f' ? 'Wie sagt man das?' : 'Was heisst das?', S.a === 'ohr' && !S.fertig ? `<span class="gross" aria-hidden="true">?</span>` : `<span class="gross">${esc(S.feld === 'f' ? kurzD(S.k) : S.k.f)}</span>`) + `<div class="ant" ${S.feld === 'f' ? `lang="${L}"` : ''}>${S.opt.map(o => `<button data-spo="${esc(o)}" class="${S.fertig ? (o === S.soll ? 'ja' : o === S.wahl ? 'nein' : 'matt') : ''}" ${S.fertig ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>`; }
+  if (S.a === 'zahl') { m = karte('Welche Zahl hörst du?', S.fertig ? `<span class="gross">${S.k.d}</span><span class="de" lang="${L}">${esc(S.k.f)}</span>` : `${ton(S.k.f, L).replace('class="ton"', 'class="ton riesig"')}<span class="soft">Nochmals antippen: langsam</span>`); if (!S.fertig) f = `<form class="tippfeld" data-zahl><label class="sr" for="tipp">Zahl</label><input id="tipp" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Zahl, z. B. 7"><button>Prüfen</button></form>`; }
   if (S.a === 'sag') { m = karte(S.offen ? 'Hör zu und sprich nach' : 'Sag es laut', S.offen ? `<span class="gross" lang="${L}">${esc(S.k.f)}</span><span class="de">${esc(S.k.d)}</span>` : `<span class="gross">${esc(S.k.d)}</span><span class="uhr" aria-hidden="true"><i style="animation-duration:${set('sek', 5)}s"></i></span>`); f = S.offen ? '<div class="noten zwei"><button data-spj="0">Noch nicht</button><button data-spj="1">Konnte ich</button></div>' : '<button class="voll" data-spauf>Gesagt, aufdecken</button>'; }
   if (S.a === 'wort') { m = karte('Schreib es', S.fertig ? `<span class="gross" lang="${L}">${esc(S.k.f)}</span><span class="de">${esc(S.k.d)}</span>` : `<span class="gross">${esc(kurzD(S.k))}</span><span class="soft" lang="${L}">${esc(S.k.f.replace(/\([^)]*\)/g, '').trim().split(' ').map(w => [...w].map((c, i) => i && /\p{L}/u.test(c) ? '_' : c).join('\u00a0')).join('\u00a0\u00a0\u00a0 '))}</span>`); if (!S.fertig) f = `${SPR[L].z ? '<div class="zeichen">' + [...SPR[L].z].map(z => `<button type="button" data-z="${z}" aria-label="Zeichen ${z}">${z}</button>`).join('') + '</div>' : ''}<form class="tippfeld" data-spt><label class="sr" for="tipp">Auf ${SPR[L].n}</label><input id="tipp" type="text" lang="${L}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Auf ${SPR[L].n}"><button>Prüfen</button></form>`; }
   if (S.a === 'satz') { m = `<p class="ansage">Bau den Satz. <span>Es geht um: ${esc(kurzD(S.k))}</span></p><div class="ablage" lang="${L}" aria-label="Dein Satz">${S.gelegt.map((p, i) => `<button data-spz="${i}" ${S.fertig ? 'disabled' : ''}>${esc(p.w)}</button>`).join('')}</div><div class="pool" lang="${L}">${S.pool.map((p, i) => `<button data-spk="${i}" ${S.gelegt.includes(p) ? 'disabled style="visibility:hidden"' : ''}>${esc(p.w)}</button>`).join('')}</div>${S.fertig ? `<p class="loesung" lang="${L}">${esc(S.k.x)} ${ton(S.k.x, L)}</p>` : ''}`; if (!S.fertig) f = `<button class="voll" data-sps ${S.gelegt.length === S.soll.length ? '' : 'disabled'}>Prüfen</button>`; }
@@ -169,7 +175,9 @@ function spielEnde() {
   else for (const id of sp.patzer) if (doc.p[id] && doc.p[id].b) doc.p[id] = Object.assign({}, doc.p[id], { f: doc.p[id].f + 1, u: Date.now() });
   const best = (n, w, besser, satz) => { const a = rekord(n); if (a === null || besser(w, a)) { doc.g[L + ':r-' + n] = { r: w, u: Date.now() }; extra = `<p><strong>Neuer Rekord: ${satz}.</strong></p>`; } else extra = `<p>${satz}. Dein Rekord: ${a}.</p>`; };
   if (sp.art === 'paare') best('paare', zeit, (w, a) => w < a, zeit + ' Sekunden'); if (sp.art === 'blitz') best('blitz', sp.punkte || 0, (w, a) => w > a, mz(sp.punkte || 0, 'Punkt', 'Punkte'));
-  const post = rundeGezaehlt(sp.l), pz = [...sp.patzer].map(karteVon).filter(Boolean).slice(0, 5), rest = JE - runden(L) % JE, n = INH[L].reise[etappe(L) + 1];
+  if (sp.art === 'zahl') { const st = zahlStufe(), ok = 10 - sp.patzer.size; extra = `<p><strong>${ok} von 10 Zahlen gewusst.</strong></p>`; if (ok >= 9 && st < 2) { doc.g[L + ':zs'] = { r: st + 1, u: Date.now() }; extra += `<p>Stark! Ab jetzt übst du Zahlen ${ZBIS[st + 1]}.</p>`; } }
+  const zk = new Map(sp.schritte.filter(x => x.k).map(x => [x.k.id, x.k]));
+  const post = rundeGezaehlt(sp.l), pz = [...sp.patzer].map(i => karteVon(i) || zk.get(i)).filter(Boolean).slice(0, 5), rest = JE - runden(L) % JE, n = INH[L].reise[etappe(L) + 1];
   $('#lernen').innerHTML = `<div class="l-mitte fertig"><div class="endkater">${kater()}</div><h1 tabindex="-1">${{ es: '¡Lo lograste!', fr: 'Bien joué !', en: 'You did it!' }[L]}</h1>${extra}${pz.length ? `<p>Schau dir nochmals an: ${pz.map(k => `<strong lang="${L}">${esc(k.f)}</strong> (${esc(kurzD(k))})`).join(', ')}</p>` : sp.art === 'blitz' ? '' : '<p>Kein einziger Fehler.</p>'}${post ? `<p>Post von Tinto:</p><ul class="posten">${postkarte(post, 1)}</ul>` : n ? `<p>Noch ${mz(rest, 'Runde', 'Runden')} bis ${esc(n[0])}.</p>` : ''}<div class="reihe" style="margin-top:24px"><button class="btn" data-ende>Fertig</button><button class="btn zwei" data-nochmals>Nochmals</button></div></div>`;
   sp.st = {}; $('#lernen h1').focus(); if (!post) sag({ es: '¡Lo lograste!', fr: 'Bien joué !', en: 'You did it!' }[L]); ghSync();
 }

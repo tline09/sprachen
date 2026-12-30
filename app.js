@@ -18,7 +18,7 @@ function setze(k, v) { doc.s[k] = v; doc.s.u = Date.now(); speichern(); }
 let tT; function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('an'); clearTimeout(tT); tT = setTimeout(() => e.classList.remove('an'), 2600); }
 
 // ---------- Karten ----------
-const START = ['ferien', 'smalltalk'], START_EN = ['alltagus'];
+const START = ['verb1', 'zahl1', 'ferien'], START_EN = ['alltagus'];
 // Lernweg: Reihenfolge aus den Gruppen, neue Themen ohne Gruppe kommen unter «Weitere»
 const gruppen = l => { const T = INH[l].themen, G = (INH[l].gruppen || []).map(g => ({ t: g.t, d: g.d, th: g.ids.map(i => T.find(x => x.id === i)).filter(Boolean) })), drin = new Set(G.flatMap(g => g.th)), rest = T.filter(x => !drin.has(x)); return rest.length ? G.concat({ t: 'Weitere', d: 'Neu dazugekommen', th: rest }) : G; };
 const naechstesThema = l => gruppen(l).flatMap(g => g.th).find(t => !aktiv(l, t.id) && fortschritt(t) < .3);
@@ -27,7 +27,7 @@ const aktiv = (l, t) => { const a = doc.a[l + ':' + t]; return a ? !!a.on : ((PR
 const eigene = l => Object.entries(doc.w).filter(([, w]) => !w.del && w.l === l).map(([id, w]) => ({ id, l, f: w.f, d: w.d, x: w.x || '', q: w.q || '', c: w.c || 0, eigen: true }));
 function karten(l) { // eigene Wörter plus eingeschaltete Themen, ohne Doppelte
   const e = eigene(l).sort((a, b) => a.c - b.c), da = new Set(e.map(k => K.flach(k.f)));
-  for (const t of INH[l].themen) if (aktiv(l, t.id)) for (const k of t.karten) if (!da.has(K.flach(k.f)) && !(doc.p[k.id] && doc.p[k.id].x)) e.push(k);
+  for (const t of INH[l].themen) if (aktiv(l, t.id)) for (const k of t.karten) if (!da.has(K.flach(k.f)) && !(doc.p[k.id] && doc.p[k.id].x)) { e.push(k); da.add(K.flach(k.f)); }
   return e;
 }
 // Eigene Themen: alle eigenen Wörter mit demselben Themennamen
@@ -38,6 +38,9 @@ function stand(l) {
   const h = K.tag(), ks = karten(l), r = { faellig: [], neu: [], fach: [0, 0, 0, 0, 0, 0], alle: ks };
   let heuteNeu = 0;
   for (const k of ks) { const p = doc.p[k.id]; if (!p || !p.b) { r.neu.push(k); continue; } r.fach[p.b]++; if (p.s === h && !k.eigen) heuteNeu++; if (p.due <= h) r.faellig.push(k); }
+  // Neue Wörter: eigene zuerst, dann reihum aus den gewählten Themen, damit es abwechslungsreich bleibt
+  const reihen = new Map(); for (const k of r.neu) { const t = k.eigen ? '' : k.t; if (!reihen.has(t)) reihen.set(t, []); reihen.get(t).push(k); }
+  const eig = reihen.get('') || []; reihen.delete(''); const bunt = []; for (let i = 0, voll = 1; voll; i++) { voll = 0; for (const a of reihen.values()) if (a[i]) { bunt.push(a[i]); voll = 1; } } r.neu = eig.concat(bunt);
   r.faellig.sort((a, b) => doc.p[a.id].due < doc.p[b.id].due ? -1 : 1);
   const ei = r.neu.filter(k => k.eigen).length; // eigene Wörter sofort, das Tageslimit gilt nur für Themen
   r.neuHeute = ei + Math.max(0, Math.min(r.neu.length - ei, set('neu', 10) - heuteNeu));
@@ -457,6 +460,7 @@ document.addEventListener('submit', e => {
   e.preventDefault(); const f = e.target, d = f.dataset;
   if (d.schnell !== undefined) return pruefeListe($('#schnell').value, 'f', '');
   if (d.liste !== undefined) return pruefeListe($('#liste').value, entwurf.von, $('#quelle').value);
+  if (d.zahl !== undefined && sp) { const k = sp.st.k, w = $('#tipp').value.replace(/\D/g, ''); if (!w) return; sp.st.wahl = w; werte(w === k.d, w === k.d ? '' : 'Du hast ' + w + ' geschrieben.'); return malSpiel(); }
   if (d.spt !== undefined && sp) { const u = K.pruefe($('#tipp').value, sp.st.k.f); werte(u.ok, u.hinweis); malSpiel(); return sag(sp.st.k.f); }
   if (d.tipp !== undefined) { const k = karteVon(runde.reihe[0]), v = $('#tipp').value; runde.eingabe = v.trim(); runde.urteil = K.pruefe(v, k.f); runde.offen = true; maleKarte(true); if (set('auto', 1) && kannTon) { letzterTon = ''; sprich(k.f, k.l); } return; }
   if (d.aendern) { const w = doc.w[d.aendern], g = n => f.elements[n].value.trim(); if (!g('f') || !g('d')) return toast('Es braucht das Wort und die Übersetzung.'); Object.assign(w, { f: g('f'), d: g('d'), x: g('x'), q: g('q'), u: Date.now() }); speichern(); geh('woerter'); toast('Gespeichert.'); return; }
