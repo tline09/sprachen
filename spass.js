@@ -52,7 +52,7 @@ function geschichte(id) {
   <h2>Hast du es verstanden?</h2><ol class="uebung">${g.q.map((q, i) => { const x = a[i] || [], ok = x.includes(q[1]); return `<li><p lang="${L}">${esc(q[0])}</p><div class="opt" lang="${L}">${misch(q.slice(1), id + i).map(o => `<button data-gf="${id}" data-i="${i}" data-o="${esc(o)}" class="${x.includes(o) ? (o === q[1] ? 'ja' : 'nein') : ''}" ${ok || x.includes(o) ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div></li>`; }).join('')}</ol>
   ${fertig ? `<div class="reihe" role="status"><strong>${zufall(LOB[L])}</strong>${w ? `<a class="btn" href="#spielen/${w.id}">Nächste Geschichte</a>` : ''}</div>` : ''}`);
 }
-function stopp() { vorlesen++; if (kannTon) speechSynthesis.cancel(); document.querySelectorAll('.story .liest').forEach(x => x.classList.remove('liest')); const b = $('[data-lies]'); if (b) b.textContent = 'Vorlesen'; }
+function stopp() { vorlesen++; still(); document.querySelectorAll('.story .liest').forEach(x => x.classList.remove('liest')); const b = $('[data-lies]'); if (b) b.textContent = 'Vorlesen'; }
 function liesVor(g) {
   if ($('[data-lies]').textContent === 'Stopp') return stopp();
   stopp(); const lauf = vorlesen; $('[data-lies]').textContent = 'Stopp'; let i = 0;
@@ -74,7 +74,7 @@ let rek = null, rekUrl = '';
 const aufnahme = () => navigator.mediaDevices && window.MediaRecorder ? `<div class="reihe aufnahme"><button class="btn klein hell" data-rek>${rek ? 'Aufnahme stoppen' : 'Mich aufnehmen'}</button>${rekUrl && !rek ? '<button class="btn klein hell" data-rekhoer>Meine Aufnahme hören</button>' : ''}</div>` : '';
 async function aufnehmen() {
   if (rek) return rek.stop();
-  try { const s = await navigator.mediaDevices.getUserMedia({ audio: true }), t = []; if (kannTon) speechSynthesis.cancel(); rek = new MediaRecorder(s); rek.ondataavailable = e => t.push(e.data); rek.onstop = () => { s.getTracks().forEach(x => x.stop()); if (rekUrl) URL.revokeObjectURL(rekUrl); rekUrl = URL.createObjectURL(new Blob(t, { type: rek.mimeType })); rek = null; aufMalen(); }; rek.start(); const r = rek; setTimeout(() => { if (rek === r) r.stop(); }, 20000); aufMalen(); }
+  try { const s = await navigator.mediaDevices.getUserMedia({ audio: true }), t = []; still(); rek = new MediaRecorder(s); rek.ondataavailable = e => t.push(e.data); rek.onstop = () => { s.getTracks().forEach(x => x.stop()); if (rekUrl) URL.revokeObjectURL(rekUrl); rekUrl = URL.createObjectURL(new Blob(t, { type: rek.mimeType })); rek = null; aufMalen(); }; rek.start(); const r = rek; setTimeout(() => { if (rek === r) r.stop(); }, 20000); aufMalen(); }
   catch (e) { toast('Kein Zugriff auf das Mikrofon.'); }
 }
 function aufMalen() { const e = $('.aufnahme'); if (e) e.outerHTML = aufnahme(); }
@@ -169,7 +169,7 @@ function spielEnde() {
   $('#lernen').innerHTML = `<div class="l-mitte fertig"><div class="endkater">${kater()}</div><h1 tabindex="-1">${{ es: '¡Lo lograste!', fr: 'Bien joué !', en: 'You did it!' }[L]}</h1>${extra}${pz.length ? `<p>Schau dir nochmals an: ${pz.map(k => `<strong lang="${L}">${esc(k.f)}</strong> (${esc(kurzD(k))})`).join(', ')}</p>` : sp.art === 'blitz' ? '' : '<p>Kein einziger Fehler.</p>'}${post ? `<p>Post von Tinto:</p><ul class="posten">${postkarte(post, 1)}</ul>` : n ? `<p>Noch ${mz(rest, 'Runde', 'Runden')} bis ${esc(n[0])}.</p>` : ''}<div class="reihe" style="margin-top:24px"><button class="btn" data-ende>Fertig</button><button class="btn zwei" data-nochmals>Nochmals</button></div></div>`;
   sp.st = {}; $('#lernen h1').focus(); if (!post) sag({ es: '¡Lo lograste!', fr: 'Bien joué !', en: 'You did it!' }[L]); ghSync();
 }
-function spielZu(zurueck) { if (!sp) return; clearInterval(spUhr); clearTimeout(spUhr); sp = null; if (kannTon) speechSynthesis.cancel(); $('#lernen').hidden = true; $('#lernen').innerHTML = ''; $('#app').inert = false; document.body.style.overflow = ''; if (!zurueck) history.back(); male(); }
+function spielZu(zurueck) { if (!sp) return; clearInterval(spUhr); clearTimeout(spUhr); sp = null; still(); $('#lernen').hidden = true; $('#lernen').innerHTML = ''; $('#app').inert = false; document.body.style.overflow = ''; if (!zurueck) history.back(); male(); }
 
 // ---------- Klicks und Blatt für die Lehrerin ----------
 function spassKlick(t, d) {

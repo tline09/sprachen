@@ -27,3 +27,7 @@ Lateinamerikanisches Spanisch mit Schwerpunkt Kolumbien und Mexiko und Französi
 | `sw.js` | Offline-Betrieb. Bei Änderungen die Nummer in `CACHE` erhöhen |
 
 Kein Build-Schritt. Änderungen auf `main` sind nach etwa einer Minute online. Schriften: Familjen Grotesk und Figtree (OFL).
+
+## Stimmen
+
+Die Aufnahmen in `ton/` sind künstlich erzeugt: Englisch und Französisch mit [Kokoro](https://github.com/hexgrad/kokoro) (Apache 2.0, französische Stimme auf Basis des SIWIS-Korpus, CC BY 4.0), Spanisch mit der mexikanischen Piper-Stimme «claude» (Apache 2.0).

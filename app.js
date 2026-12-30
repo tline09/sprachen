@@ -46,20 +46,42 @@ function stand(l) {
 const gelernt = (t, l) => Object.values(doc.d[t] || {}).reduce((s, g) => s + (g[l] || 0), 0);
 
 // ---------- Aussprache ----------
-const kannTon = 'speechSynthesis' in window;
-if (kannTon) speechSynthesis.getVoices();
+const kannTon = 'speechSynthesis' in window || !!window.TON;
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
 let letzterTon = '', langsam = false;
 const TON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>';
+// Fertige Aufnahmen aus ton/. Fehlt eine (eigene Wörter), liest die Stimme des Geräts vor.
+const WURZEL = new URL('.', document.querySelector('script[src$="kern.js"]').src).href, band = new Audio(); let bandLauf = null;
+const vertont = {}; for (const [o, namen] of Object.entries(window.TON || {})) vertont[o] = new Set(namen.match(/.{8}/g));
+function still() { bandLauf = null; band.pause(); if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+band.onended = () => { const x = bandLauf; bandLauf = null; if (x && x.onend) x.onend(); };
+function aufnahmeVon(s, l, art) { const n = K.tonName(s); const o = l === 'en' ? art : l; return vertont[o] && vertont[o].has(n) ? WURZEL + 'ton/' + o + '/' + n + '.mp3' : ''; }
 function sprich(t, l) {
   if (!kannTon) return toast('Dieser Browser kann nicht vorlesen.');
-  const s = t.replace(/\([^)]*\)/g, '').replace(/\+ (Verb|Nomen)/g, '').replace(/\.\.\./g, ' ').trim(), art = set('st-' + l, Object.keys(SPR[l].st)[0]);
+  const s = K.tonText(t), art = set('st-' + l, Object.keys(SPR[l].st)[0]);
   langsam = letzterTon === s ? !langsam : false; letzterTon = s; // zweites Antippen: langsam
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(s), st = speechSynthesis.getVoices(), n = v => v.lang.replace('_', '-');
-  u.lang = art; u.rate = langsam ? .6 : .92;
-  // Kolumbianische Stimmen sind selten: dann die nächste lateinamerikanische
-  const art2 = art === 'es-CO' ? ['es-CO', 'es-419', 'es-MX', 'es-US', 'es-AR'].find(c => st.some(x => n(x) === c)) || art : art; u.lang = art2;
-  const v = st.find(x => n(x) === art2 && /google|natural|premium|enhanced|siri/i.test(x.name)) || st.find(x => n(x) === art2 && /paulina/i.test(x.name)) || st.find(x => n(x) === art2) || st.find(x => n(x).startsWith(l)); if (v) u.voice = v;
+  still();
+  const url = aufnahmeVon(s, l, art);
+  if (!url) return vomGeraet(s, l, art);
+  const lauf = bandLauf = { onend: null };
+  band.src = url; band.defaultPlaybackRate = band.playbackRate = langsam ? .7 : 1; band.preservesPitch = true;
+  const ersatz = e => { if (bandLauf !== lauf || (e && e.name === 'AbortError') || (e && e.name === 'NotAllowedError')) return; bandLauf = null; const u = vomGeraet(s, l, art); if (u) u.onend = () => lauf.onend && lauf.onend(); }; // z. B. offline
+  band.onerror = () => ersatz(); band.play().catch(ersatz);
+  return lauf;
+}
+// Beste Stimme des Geräts: gute zuerst, Spassstimmen von macOS nie
+const GUT = [/natural|neural|premium|enhanced|erweitert|siri/i, /google/i, /samantha|ava|allison|zoe|daniel|serena|kate|jamie|paulina|juan|angelica|soledad|thomas|audrey|aurelie|amélie|marie/i];
+const SCHLECHT = /albert|bad news|good news|bahh|bells|boing|bubbles|cellos|fred|jester|junior|kathy|katrin|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|deranged|hysterical|princess|flüstern|glocken|nachrichten|neuigkeiten|monster|orgel|seifenblasen|spa(ss|ß)vogel|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|espeak/i;
+const stimmwert = v => { const i = GUT.findIndex(r => r.test(v.name)); return SCHLECHT.test(v.name) ? 9 : i < 0 ? 5 : i; };
+function geraetStimme(l, art) {
+  const sp = v => v.lang.replace('_', '-'), alle = speechSynthesis.getVoices().filter(v => sp(v).startsWith(l));
+  const orte = l === 'es' ? [art, 'es-419', 'es-MX', 'es-US', 'es-CO', 'es-AR'] : [art]; // kolumbianische Stimmen sind selten
+  const rang = v => { const i = orte.indexOf(sp(v)); return (stimmwert(v) > 8 ? 100 : 0) + (i < 0 ? 20 : i) * 10 + stimmwert(v); };
+  return alle.sort((a, b) => rang(a) - rang(b))[0];
+}
+function vomGeraet(s, l, art) {
+  if (!('speechSynthesis' in window)) return null;
+  const u = new SpeechSynthesisUtterance(s), v = geraetStimme(l, art); u.lang = v ? v.lang : art; if (v) u.voice = v; u.rate = langsam ? .6 : .92;
   speechSynthesis.speak(u); return u;
 }
 const ton = (t, l = L) => kannTon ? `<button type="button" class="ton" data-ton="${esc(t)}" data-tl="${l}" aria-label="${esc(t)} anhören">${TON}</button>` : '<span></span>';
@@ -218,7 +240,7 @@ const wahl = (k, d, o) => `<div class="wahl" role="group">${o.map(([v, t]) => `<
 function mehr() {
   return seite(`<h1>Mehr</h1><section class="mehr-bl" style="border:0"><h2>Abgleich zwischen Geräten</h2>${gh ? `<p style="margin-top:8px">Verbunden mit <strong>${esc(gh.repo)}</strong>, Datei <strong>${esc(gh.file)}</strong>.</p><p class="soft" id="ghMsg" role="status">${esc(ghText)}</p><div class="reihe"><button class="btn klein" data-gh="sync">Jetzt abgleichen</button><button class="link" data-gh="aus">Trennen</button></div>`
     : `<p style="margin-top:8px;max-width:38em">Deine Wörter liegen in deinem privaten Repo «sprachen-daten». Dafür brauchst du einen eigenen Schlüssel.</p><ol style="margin-top:10px"><li><a href="https://github.com/settings/personal-access-tokens/new?name=sprachen-${PRO.name.toLowerCase()}&description=Abgleich+Sprachen+${PRO.name}&contents=write" target="_blank" rel="noopener">Schlüssel auf GitHub erstellen</a></li><li>Bei «Repository access»: «Only select repositories», dann <strong>sprachen-daten</strong> wählen</li><li>Bei «Permissions»: «Contents» auf <strong>Read and write</strong></li><li>Schlüssel kopieren und hier einfügen, auf jedem Gerät einmal</li></ol><form data-ghform><label class="feld">Schlüssel <small>Beginnt mit github_pat_ und bleibt auf diesem Gerät</small><input type="password" name="token" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label class="feld">Repo<input type="text" name="repo" value="tline09/sprachen-daten" autocapitalize="off" spellcheck="false"></label><p id="ghMsg" role="status" class="soft"></p><div class="reihe"><button class="btn klein">Verbinden</button></div></form>`}</section>
-  <section class="mehr-bl"><h2>Lernen</h2><p class="feld">Karten pro Runde</p>${wahl('menge', 10, [[5, '5'], [10, '10'], [20, '20'], [40, '40']])}<p class="feld">Neue Themenwörter pro Tag und Sprache</p>${wahl('neu', 10, [[5, '5'], [10, '10'], [20, '20']])}<p class="feld">Töne bei richtig und falsch</p>${wahl('toene', 1, [[1, 'Ja'], [0, 'Nein']])}<p class="feld">Zeit beim Sprechen</p>${wahl('sek', 5, [[8, '8 Sek.'], [5, '5 Sek.'], [3, '3 Sek.']])}<p class="feld">Vorderseite der Karte</p>${wahl('dir', 'mix', [['mix', 'Gemischt'], ['f', 'Fremdsprache'], ['d', 'Deutsch']])}${kannTon ? `<p class="feld">Wort automatisch vorlesen</p>${wahl('auto', 1, [[1, 'Ja'], [0, 'Nein']])}<p class="feld">Aussprache ${SPR[L].n}</p>${wahl('st-' + L, Object.keys(SPR[L].st)[0], Object.entries(SPR[L].st))}` : ''}</section>
+  <section class="mehr-bl"><h2>Lernen</h2><p class="feld">Karten pro Runde</p>${wahl('menge', 10, [[5, '5'], [10, '10'], [20, '20'], [40, '40']])}<p class="feld">Neue Themenwörter pro Tag und Sprache</p>${wahl('neu', 10, [[5, '5'], [10, '10'], [20, '20']])}<p class="feld">Töne bei richtig und falsch</p>${wahl('toene', 1, [[1, 'Ja'], [0, 'Nein']])}<p class="feld">Zeit beim Sprechen</p>${wahl('sek', 5, [[8, '8 Sek.'], [5, '5 Sek.'], [3, '3 Sek.']])}<p class="feld">Vorderseite der Karte</p>${wahl('dir', 'mix', [['mix', 'Gemischt'], ['f', 'Fremdsprache'], ['d', 'Deutsch']])}${kannTon ? `<p class="feld">Wort automatisch vorlesen</p>${wahl('auto', 1, [[1, 'Ja'], [0, 'Nein']])}<p class="feld">Aussprache ${SPR[L].n}</p>${wahl('st-' + L, Object.keys(SPR[L].st)[0], Object.entries(SPR[L].st))}<p class="soft" style="margin-top:10px;max-width:38em">Die fertigen Inhalte sind vertont. Nur deine eigenen Wörter liest die Stimme deines Geräts vor.</p>` : ''}</section>
   <section class="mehr-bl"><h2>So funktionieren die Fächer</h2><p style="margin-top:8px;max-width:38em">Gewusst: Die Karte rückt ein Fach weiter und kommt später wieder. Nicht gewusst: Sie geht zurück ins Fach 1. So übst du oft, was noch nicht sitzt, und selten, was du schon kannst. Tippe zweimal auf den Lautsprecher, um ein Wort langsam zu hören.</p></section>
   <section class="mehr-bl"><h2>Als App aufs Handy</h2><ol style="margin-top:8px"><li>iPhone: Seite in Safari öffnen, auf «Teilen» tippen, dann «Zum Home-Bildschirm».</li><li>Android: Seite in Chrome öffnen, Menü mit den drei Punkten, dann «App installieren».</li><li>App öffnen und den Schlüssel unter «Mehr» einmal eintragen.</li></ol></section>
   <section class="mehr-bl"><h2>Sicherung</h2><p style="margin-top:8px">Eine Datei mit allen Wörtern und Fortschritten.</p><div class="reihe"><button class="btn klein" data-sich="json">Sicherung speichern</button><button class="btn klein hell" data-sich="csv">Wörter als CSV</button><label class="link" style="display:inline-flex;align-items:center;cursor:pointer">Sicherung laden<input type="file" id="datei" accept=".json,application/json" class="sr"></label></div></section>`);
@@ -276,7 +298,7 @@ function fertig() {
   $('#lernen').innerHTML = `<div class="l-mitte fertig"><h1 tabindex="-1">${{ es: '¡Muy bien!', fr: 'Très bien !', en: 'Well done!' }[r.l]}</h1><p>${mz(r.total, 'Karte', 'Karten')} gelernt, ${sicher} davon auf Anhieb gewusst.</p>${r.patzer.size ? `<p>Diese kommen morgen wieder: ${[...r.patzer].map(karteVon).filter(Boolean).slice(0, 6).map(k => `<strong lang="${k.l}">${esc(k.f)}</strong>`).join(', ')}</p>` : ''}${post ? `<p>Post von Tinto:</p><ul class="posten">${postkarte(post, 1)}</ul>` : ''}<div class="reihe" style="margin-top:26px"><button class="btn" data-ende>Fertig</button>${n && !r.themaId ? `<button class="btn zwei" data-nochmal>Noch eine Runde</button>` : ''}</div></div>`;
   $('#lernen h1').focus(); ghSync();
 }
-function schliesse(zurueck) { clearTimeout(uhr); if (!runde) return; runde = null; if (kannTon) speechSynthesis.cancel(); $('#lernen').hidden = true; $('#lernen').innerHTML = ''; $('#app').inert = false; document.body.style.overflow = ''; if (!zurueck) history.back(); male(); }
+function schliesse(zurueck) { clearTimeout(uhr); if (!runde) return; runde = null; still(); $('#lernen').hidden = true; $('#lernen').innerHTML = ''; $('#app').inert = false; document.body.style.overflow = ''; if (!zurueck) history.back(); male(); }
 
 // ---------- Abgleich über GitHub: eigenes privates Repo, eigener Schlüssel ----------
 let gh = laden(GHKEY, null), ghText = '', ghTage = null, ghT, ghBusy = false, ghNochmal = false; if (gh && (!(gh.repo && gh.file && gh.token) || /\/gymplan-daten$/.test(gh.repo))) { gh = null; merken(GHKEY, null); } // Sprachen gehören nicht zu den Trainingsdaten

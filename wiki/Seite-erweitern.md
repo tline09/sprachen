@@ -22,7 +22,7 @@ Für eigene Wörter und Themen reicht die Seite selbst, siehe [Wörter und Theme
 
 1. Datei auf GitHub öffnen und auf den Stift klicken.
 2. Ändern und mit **Commit changes** speichern.
-3. In `sw.js` die Nummer erhöhen, zum Beispiel `sprachen-9` auf `sprachen-10`.
+3. In `sw.js` die Nummer erhöhen, zum Beispiel `sprachen-10` auf `sprachen-11`.
 4. Nach 1 bis 2 Minuten ist es online.
 
 ## Neues Thema mit Wörtern
@@ -90,6 +90,15 @@ Unter `anja/` liegt eine eigene Version: https://tline09.github.io/sprachen/anja
 | `anja/sw.js` | eigener Offline-Betrieb, Nummer bei Änderungen ebenfalls erhöhen |
 
 Übungen zum Tippen haben `art: 'luecken'`. Hinter der Frage steht eine Liste aller richtigen Antworten, die erste wird als Lösung gezeigt.
+
+## Neue Inhalte vertonen
+
+Zu jedem fertigen Wort und Satz gibt es eine Aufnahme in `ton/`. Neue Texte ohne Aufnahme liest die Stimme des Geräts vor, die Seite funktioniert also auch ohne diesen Schritt.
+
+1. `node werkzeug/texte.js` sammelt alle Texte.
+2. `python3 werkzeug/vertonen.py /ordner/mit/stimmen` erzeugt nur, was noch fehlt, und schreibt `ton/liste.js` neu.
+
+Was du dafür installieren musst, steht oben in `werkzeug/vertonen.py`. Am einfachsten bittest du Claude darum. Klingt etwas falsch, lösch die einzelne Datei und ergänz die Regel bei `LAUT`.
 
 ## Häufigster Fehler
 

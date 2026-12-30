@@ -31,6 +31,14 @@
     }
     return alle;
   }
+  // Vertonte Texte: gleicher Text ergibt immer den gleichen Dateinamen (siehe werkzeug/)
+  const tonText = t => t.replace(/\([^)]*\)/g, '').replace(/\+ (Verb|Nomen)/g, '').replace(/\.\.\./g, ' ').replace(/[«»]/g, '').replace(/\s+/g, ' ').trim();
+  function tonName(t) {
+    let a = 0xdeadbeef, b = 0x41c6ce57;
+    for (const z of tonText(t)) { const c = z.codePointAt(0); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+    a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+    return ((4294967296 * (2097151 & b) + (a >>> 0)) % 2821109907456).toString(36).padStart(8, '0');
+  }
   const leer = () => ({ app: 'sprachen', v: 1, w: {}, p: {}, a: {}, g: {}, k: {}, s: { u: 0 }, d: {} });
   const sortiert = o => o && typeof o === 'object' && !Array.isArray(o) ? Object.keys(o).sort().reduce((r, k) => (r[k] = sortiert(o[k]), r), {}) : o;
   const text = o => JSON.stringify(sortiert(o));
@@ -58,6 +66,6 @@
     const rest = m[2].split(/\t+|\s*[|;]\s*/);
     return { a: m[1].trim(), b: rest[0].trim(), x: (rest[1] || '').trim() };
   }
-  g.KERN = { TAGE, tag, plus, putz, flach, ohneArtikel, pruefe, themen, leer, misch, text, note, zerlege };
+  g.KERN = { tonText, tonName, TAGE, tag, plus, putz, flach, ohneArtikel, pruefe, themen, leer, misch, text, note, zerlege };
   if (typeof module !== 'undefined') module.exports = g.KERN;
 })(typeof window !== 'undefined' ? window : globalThis);

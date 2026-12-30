@@ -43,4 +43,4 @@ Jede beendete Runde bringt Kater Tinto weiter. Nach je 3 Runden schreibt er eine
 - Tippe zweimal auf den Lautsprecher, dann spricht die Stimme langsam.
 - «Notizen für die Lektion kopieren» stellt deine schwierigen und neuen Wörter für die italki-Lehrperson zusammen.
 - «Mich aufnehmen» bleibt nur auf dem Gerät. Die Aufnahme ist weg, sobald du die Seite wechselst.
-- Kolumbianische Computerstimmen sind selten. Fehlt eine, nimmt die Seite eine andere lateinamerikanische, meist die mexikanische.
+- Die fertigen Inhalte sind vertont, Spanisch mit einer mexikanischen Stimme. Eigene Wörter liest die Stimme deines Geräts vor.
