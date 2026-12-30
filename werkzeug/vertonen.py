@@ -21,8 +21,7 @@ def kokoro(o):
             for a, b, c in LAUT: x = re.sub(a, lambda w: f'[{w[0]}](/{b if gb else c}/)', x)
         return g(x)[0]
     def sag(x):
-        l = laute(x).strip(); l += '' if l[-1:] in '.?!…' else '.'  # mit Punkt klingen Einzelwörter ruhiger
-        p = [z[c] for c in l if c in z]
+        p = [z[c] for c in laute(x).strip() if c in z]  # keinen Punkt anhängen: Einzelwörter bekommen sonst einen Nachklang
         if not 0 < len(p) <= 505: raise ValueError(f'{len(p)} Laute: {x}')
         return m.run(None, dict(zip(namen, [np.array([[0, *p, 0]], 'int64'), v[len(p)], np.array([.92 if o == 'es' else .95], 'f')])))[0].flatten(), 24000
     sag.laute = laute; return sag
