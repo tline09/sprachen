@@ -11,10 +11,10 @@ def kokoro(o):
     import onnxruntime as ort; from misaki import en, espeak
     k = glob.glob(D + '/kokoro*/kokoro*')[0] + '/'; op = ort.SessionOptions(); op.intra_op_num_threads = TH; op.inter_op_num_threads = 1
     m = ort.InferenceSession(k + 'model.onnx', op); namen = [i.name for i in m.get_inputs()]
-    v = np.fromfile(k + 'voices.bin', 'f').reshape(-1, 510, 1, 256)[{'es': 28, 'fr': 30, 'en-GB': 21, 'en-US': 3}[o]]
+    v = np.fromfile(k + 'voices.bin', 'f').reshape(-1, 510, 1, 256)[{'es': 28, 'fr': 30, 'en-GB': 21, 'en-GB-m': 26, 'en-GB-w2': 22, 'en-GB-m2': 27, 'en-US': 3}[o]]
     z = {}
     for l in open(k + 'tokens.txt', encoding='utf8'): a, b = l.rstrip('\n').rsplit(' ', 1); z[a or ' '] = int(b)
-    gb = o == 'en-GB'; g = espeak.EspeakG2P(language={'fr': 'fr-fr', 'es': 'es-419'}[o]) if o in ('fr', 'es') else en.G2P(trf=False, british=gb, fallback=espeak.EspeakFallback(british=gb))
+    gb = o.startswith('en-GB'); g = espeak.EspeakG2P(language={'fr': 'fr-fr', 'es': 'es-419'}[o]) if o in ('fr', 'es') else en.G2P(trf=False, british=gb, fallback=espeak.EspeakFallback(british=gb))
     def laute(x):
         x = x.replace('’', "'")
         if o.startswith('en'):

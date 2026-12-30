@@ -48,6 +48,9 @@
   const zahlen = stufe => Array.from({ length: 1001 }, (_, i) => i).filter(n => stufe === 0 ? n <= 20 : stufe === 1 ? n >= 11 && n <= 100 : n > 100 && (n % 100 === 0 || n % 13 === 3));
   // Vertonte Texte: gleicher Text ergibt immer den gleichen Dateinamen (siehe werkzeug/)
   const tonText = t => t.replace(/\([^)]*\)/g, '').replace(/\+ (Verb|Nomen)/g, '').replace(/\.\.\./g, ' ').replace(/[«»]/g, '').replace(/\s+/g, ' ').trim();
+  // Hörtexte in Sätze teilen. Zeilen mit «W: », «M: », «W2: », «M2: » bekommen eine eigene Stimme
+  const STIMME = { W: '', M: '-m', W2: '-w2', M2: '-m2' };
+  const hoerteile = text => text.split('\n').flatMap(z => { const m = /^(W2?|M2?): /.exec(z), s = m ? STIMME[m[1]] : ''; return ((m ? z.slice(m[0].length) : z).match(/[^.!?\n]+[.!?]*/g) || []).map(x => x.trim()).filter(x => /\p{L}|\d/u.test(x)).map(x => [s, x]); });
   function tonName(t) {
     let a = 0xdeadbeef, b = 0x41c6ce57;
     for (const z of tonText(t)) { const c = z.codePointAt(0); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
@@ -81,6 +84,6 @@
     const rest = m[2].split(/\t+|\s*[|;]\s*/);
     return { a: m[1].trim(), b: rest[0].trim(), x: (rest[1] || '').trim() };
   }
-  g.KERN = { zahlWort, zahlen, tonText, tonName, TAGE, tag, plus, putz, flach, ohneArtikel, pruefe, themen, leer, misch, text, note, zerlege };
+  g.KERN = { hoerteile, zahlWort, zahlen, tonText, tonName, TAGE, tag, plus, putz, flach, ohneArtikel, pruefe, themen, leer, misch, text, note, zerlege };
   if (typeof module !== 'undefined') module.exports = g.KERN;
 })(typeof window !== 'undefined' ? window : globalThis);

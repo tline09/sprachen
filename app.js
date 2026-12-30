@@ -80,13 +80,14 @@ async function holeEigeneToene() {
   } catch (e) { } // ohne Internet: die Stimme des Geräts
   eigenLauf = false;
 }
-function aufnahmeVon(s, l, art) { const n = K.tonName(s), eigen = eigenTon.get((l === 'en' ? art : l) + '/' + n); if (eigen) return eigen; const o = l === 'en' ? art : l; return vertont[o] && vertont[o].has(n) ? WURZEL + 'ton/' + o + '/' + n + '.mp3' : ''; }
-function sprich(t, l) {
+function aufnahmeVon(s, l, art, wer = '') { if (wer) { const o = art + wer, n = K.tonName(s); return vertont[o] && vertont[o].has(n) ? WURZEL + 'ton/' + o + '/' + n + '.mp3' : ''; }
+  const n = K.tonName(s), eigen = eigenTon.get((l === 'en' ? art : l) + '/' + n); if (eigen) return eigen; const o = l === 'en' ? art : l; return vertont[o] && vertont[o].has(n) ? WURZEL + 'ton/' + o + '/' + n + '.mp3' : ''; }
+function sprich(t, l, wer) {
   if (!kannTon) return toast('Dieser Browser kann nicht vorlesen.');
   const s = K.tonText(t), art = set('st-' + l, Object.keys(SPR[l].st)[0]);
   langsam = letzterTon === s ? !langsam : false; letzterTon = s; // zweites Antippen: langsam
   still();
-  const url = aufnahmeVon(s, l, art);
+  const url = aufnahmeVon(s, l, art, wer);
   if (!url) return vomGeraet(s, l, art);
   const lauf = bandLauf = { onend: null };
   band.src = url; band.defaultPlaybackRate = band.playbackRate = langsam ? .7 : 1; band.preservesPitch = true;
@@ -464,6 +465,7 @@ document.addEventListener('submit', e => {
   if (d.spt !== undefined && sp) { const u = K.pruefe($('#tipp').value, sp.st.k.f); werte(u.ok, u.hinweis); malSpiel(); return sag(sp.st.k.f); }
   if (d.tipp !== undefined) { const k = karteVon(runde.reihe[0]), v = $('#tipp').value; runde.eingabe = v.trim(); runde.urteil = K.pruefe(v, k.f); runde.offen = true; maleKarte(true); if (set('auto', 1) && kannTon) { letzterTon = ''; sprich(k.f, k.l); } return; }
   if (d.aendern) { const w = doc.w[d.aendern], g = n => f.elements[n].value.trim(); if (!g('f') || !g('d')) return toast('Es braucht das Wort und die Übersetzung.'); Object.assign(w, { f: g('f'), d: g('d'), x: g('x'), q: g('q'), u: Date.now() }); speichern(); geh('woerter'); toast('Gespeichert.'); return; }
+  if (d.c1erg !== undefined) { const e = [0, 1, 2, 3, 4].map(i => parseInt(f.elements['b' + i].value, 10)); if (!e.every(x => x >= 100 && x <= 230)) return toast('Trag alle fünf Zahlen ein, sie liegen zwischen 142 und 210.'); setze('c1erg', e.join(',')); male(); scrollTo(0, 0); return toast('Gespeichert. Dein Plan ist angepasst.'); }
   if (d.ghform !== undefined) { const r = f.elements.repo.value.trim(), k = f.elements.token.value.trim(); if (!/^[\w.-]+\/[\w.-]+$/.test(r) || k.length < 20) { $('#ghMsg').textContent = 'Bitte Schlüssel und Repo (name/repo) prüfen.'; return; } verbinde(r, k); }
 });
 document.addEventListener('input', e => {
