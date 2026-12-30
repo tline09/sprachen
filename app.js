@@ -9,6 +9,7 @@ const merken = (k, v) => { try { v == null ? localStorage.removeItem(k) : localS
 const mz = (n, eins, viele) => n + ' ' + (n === 1 ? eins : viele);
 
 let doc = K.misch(laden(KEY, null), null);
+if (window.BRITISCH) SPR.en.st = { 'en-GB': 'Grossbritannien', 'en-US': 'USA' }; // erste Stimme = Voreinstellung
 let L = laden(LKEY, PRO.start || 'es'); if (!SPR[L]) L = 'es';
 let geraet = laden(GKEY, null); if (!geraet) { geraet = 'g' + Math.random().toString(36).slice(2, 8); merken(GKEY, geraet); }
 const set = (k, d) => doc.s[k] === undefined ? d : doc.s[k];
@@ -84,7 +85,7 @@ function heute() {
   ${gh ? '' : '<div class="hinweis" style="margin-top:28px"><p><strong>Noch nur auf diesem Gerät.</strong> Mit dem Abgleich hast du alles überall.</p><a class="btn klein" href="#mehr">Abgleich einrichten</a></div>'}</section></div>`)}`;
 }
 const fortschritt = t => t.karten.reduce((s, k) => s + Math.min(3, doc.p[k.id] && doc.p[k.id].b || 0), 0) / (3 * t.karten.length);
-const kopfThemen = s => `<div class="seite"><h1>Themen</h1><p class="soft" style="margin-top:6px">${L === 'es' ? 'Spanisch aus Kolumbien und Mexiko' : L === 'en' ? 'Amerikanisches Englisch' : SPR[L].n}, Niveau ${L === 'en' ? PRO.niveauEn || 'B1 bis B2' : 'A1 bis A2'}</p><div class="wahl">${[['themen', 'Wörter'], ['themen/grammatik', 'Grammatik'], ['themen/klang', 'Aussprache'], ['themen/pruefung', 'Prüfung']].map(([h, t]) => `<button data-geh="${h}" aria-pressed="${h === (s ? 'themen/' + s : 'themen')}">${t}</button>`).join('')}</div>`;
+const kopfThemen = s => `<div class="seite"><h1>Themen</h1><p class="soft" style="margin-top:6px">${L === 'es' ? 'Spanisch aus Kolumbien und Mexiko' : L === 'en' ? (window.BRITISCH ? 'Britisches Englisch' : 'Amerikanisches Englisch') : SPR[L].n}, Niveau ${(PRO.niveau || {})[L] || (L === 'en' ? 'B1 bis B2' : 'A1 bis A2')}</p><div class="wahl">${[['themen', 'Wörter'], ['themen/grammatik', 'Grammatik'], ['themen/klang', 'Aussprache'], ['themen/pruefung', 'Prüfung']].map(([h, t]) => `<button data-geh="${h}" aria-pressed="${h === (s ? 'themen/' + s : 'themen')}">${t}</button>`).join('')}</div>`;
 function themenSeite(id) {
   if (id === 'pruefung') return pruefungListe();
   if (id && id.startsWith('p-')) { const [x, nr] = id.slice(2).split('/'); return pruefungSeite(x, nr); }
@@ -166,7 +167,7 @@ async function uebersetze(w, von, l) { // zuerst die eigenen Inhalte, dann MyMem
   const j = await r.json(), t = j && j.responseData && j.responseData.translatedText;
   if (!r.ok || +j.responseStatus !== 200 || !t || /MYMEMORY WARNING|INVALID/i.test(t)) throw new Error('keine');
   const sauber = t.replace(/ß/g, 'ss').trim();
-  return von === 'f' ? { f: w, d: sauber, info: 'Vorschlag aus dem Internet' } : { f: latam(sauber, l), d: w, info: 'Vorschlag aus dem Internet' };
+  return von === 'f' ? { f: w, d: sauber, info: 'Vorschlag aus dem Internet' } : { f: l === 'en' && window.BRITISCH ? window.BRITISCH.wort(sauber) : latam(sauber, l), d: w, info: 'Vorschlag aus dem Internet' };
 }
 function pruefeListe(text, von, q) {
   const vorhanden = new Set(eigene(L).map(k => K.flach(k.f))), l = L; q = q.trim();

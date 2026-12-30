@@ -35,7 +35,7 @@ function reiseSeite() { const R = INH[L].reise, e = etappe(L); return seite(`<a 
 const rekord = n => { const r = doc.g[L + ':r-' + n]; return r ? r.r : null; };
 function spielenSeite(id) {
   if (id === 'reise') return reiseSeite();
-  if (id && /^g\d+$/.test(id)) return geschichte(id);
+  if (id && /^[gbc]\d+$/.test(id)) return geschichte(id);
   const G = INH[L].geschichten, zeile = (n, t, u, r) => `<li><button class="spiel" data-spiel="${n}"><strong>${t}</strong><span>${u}</span>${r ? `<em>${r}</em>` : ''}</button></li>`, p = rekord('paare'), b = rekord('blitz');
   return seite(`<h1>Spielen</h1><ul class="spiele">${zeile('mix', '5-Minuten-Runde', 'Von allem etwas. Du musst nichts auswählen.')}${zeile('paare', 'Paare finden', 'Was gehört zusammen? Auf Zeit.', p ? 'Rekord ' + p + ' Sek.' : '')}${zeile('blitz', 'Blitz', '60 Sekunden: Stimmt die Übersetzung?', b ? 'Rekord ' + b : '')}${zeile('satz', 'Satz bauen', 'Bring die Wörter in die richtige Reihenfolge.')}${kannTon ? zeile('ohr', 'Gutes Ohr', 'Hören und das Richtige antippen.') : ''}</ul>
   <section class="abschnitt"><h2>Geschichten mit Tinto</h2><p class="soft">Kurz, einfach und zum Anhören.</p><ul class="liste">${G.map((g, i) => `<li class="thema"><a href="#spielen/${g.id}"><strong lang="${L}">${i + 1}. ${esc(g.t)}</strong><span class="soft">${esc(g.de)}</span></a><span class="fachnr">${doc.g[L + ':' + g.id] ? 'Gelesen' : ''}</span></li>`).join('')}</ul></section>
