@@ -18,7 +18,7 @@ Mit «Diese Gruppe lernen» übst du nur diese Wörter. Löschst du eine Gruppe,
 
 ## Prüfungen vorbereiten
 
-Unter **Themen → Prüfung** findest du:
+Unter **Üben → Prüfung** findest du:
 
 | Sprache | Prüfungen |
 |---|---|

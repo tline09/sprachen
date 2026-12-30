@@ -25,20 +25,22 @@ def kokoro(o):
         if not 0 < len(p) <= 505: raise ValueError(f'{len(p)} Laute: {x}')
         return m.run(None, dict(zip(namen, [np.array([[0, *p, 0]], 'int64'), v[len(p)], np.array([.92 if o == 'es' else .95], 'f')])))[0].flatten(), 24000
     sag.laute = laute; return sag
+def schreibe(sag, t, z):
+    a, r = sag(t)
+    if len(a) < 2000: return False
+    laut = np.where(abs(a) > .012)[0]
+    if not len(laut): return False
+    a = a[max(0, laut[0] - r // 25):laut[-1] + r // 8]; a = a / max(abs(a).max(), .05) * .85
+    a = np.concatenate([np.zeros(r // 12, 'f'), a, np.zeros(r // 10, 'f')]); os.makedirs(os.path.dirname(z), exist_ok=True)
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'f32le', '-ar', str(r), '-ac', '1', '-i', '-', '-b:a', '40k', '-write_xing', '0', '-map_metadata', '-1', z], input=a.tobytes(), check=True); return True
 def main():
     alle = json.load(open(W + '/texte.json'))
     for o in sys.argv[2:] or list(alle):
-        os.makedirs(f'{TON}/{o}', exist_ok=True); sag = kokoro(o); neu = 0
-        for n, t in alle[o].items():
-            z = f'{TON}/{o}/{n}.mp3'
-            if os.path.exists(z): continue
-            a, r = sag(t)
-            if len(a) < 2000: print('LEER', o, t, flush=True); continue
-            laut = np.where(abs(a) > .012)[0]; a = a[max(0, laut[0] - r // 25):laut[-1] + r // 8]; a = a / max(abs(a).max(), .05) * .85
-            a = np.concatenate([np.zeros(r // 12, 'f'), a, np.zeros(r // 10, 'f')])
-            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'f32le', '-ar', str(r), '-ac', '1', '-i', '-', '-b:a', '40k', '-write_xing', '0', '-map_metadata', '-1', z], input=a.tobytes(), check=True); neu += 1
-            if neu % 200 == 0: print(o, neu, flush=True)
-        print('FERTIG', o, neu, flush=True)
+        offen = [(n, t) for n, t in alle[o].items() if not os.path.exists(f'{TON}/{o}/{n}.mp3')]; sag = kokoro(o) if offen else None
+        for i, (n, t) in enumerate(offen):
+            if not schreibe(sag, t, f'{TON}/{o}/{n}.mp3'): print('LEER', o, t, flush=True)
+            if i % 200 == 199: print(o, i + 1, flush=True)
+        print('FERTIG', o, len(offen), flush=True)
     # Verzeichnis für die Seite: was vertont ist, wird abgespielt, der Rest vom Gerät vorgelesen
     da = {o: ''.join(sorted(f[:-4] for f in os.listdir(f'{TON}/{o}') if f.endswith('.mp3') and f[:-4] in alle[o])) for o in alle if os.path.isdir(f'{TON}/{o}')}
     open(TON + '/liste.js', 'w').write('window.TON = ' + json.dumps(da) + ';\n')

@@ -22,7 +22,7 @@ Für eigene Wörter und Themen reicht die Seite selbst, siehe [Wörter und Theme
 
 1. Datei auf GitHub öffnen und auf den Stift klicken.
 2. Ändern und mit **Commit changes** speichern.
-3. In `sw.js` die Nummer erhöhen, zum Beispiel `sprachen-12` auf `sprachen-13`.
+3. In `sw.js` die Nummer erhöhen, zum Beispiel `sprachen-13` auf `sprachen-14`.
 4. Nach 1 bis 2 Minuten ist es online.
 
 ## Neues Thema mit Wörtern
@@ -99,6 +99,8 @@ Zu jedem fertigen Wort und Satz gibt es eine Aufnahme in `ton/`. Neue Texte ohne
 2. `python3 werkzeug/vertonen.py /ordner/mit/stimmen` erzeugt nur, was noch fehlt, und schreibt `ton/liste.js` neu.
 
 Was du dafür installieren musst, steht oben in `werkzeug/vertonen.py`. Am einfachsten bittest du Claude darum. Klingt etwas falsch, lösch die einzelne Datei und ergänz die Regel bei `LAUT`.
+
+`werkzeug/nachts.py` macht dasselbe für die eigenen Wörter von Timo und Anja. Die geplante Aufgabe startet es jede Nacht.
 
 ## Häufigster Fehler
 

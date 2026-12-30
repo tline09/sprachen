@@ -6,7 +6,7 @@ Dafür brauchst du keinen Code.
 
 1. Wähle oben die Sprache.
 2. Tippe auf **Eintragen**.
-3. Schreib ein Wort oder einen Satz pro Zeile:
+3. Schreib bei 1 das Thema, zum Beispiel «Im Restaurant», und bei 2 ein Wort oder einen Satz pro Zeile:
 
 ```
 el horno = der Ofen
@@ -15,7 +15,7 @@ la harina = das Mehl
 el azúcar
 ```
 
-4. Tippe auf **Weiter**, prüfe die Karten kurz und speichere.
+4. Tippe auf **Weiter**, prüfe die Übersetzungen kurz und speichere. Danach siehst du fertige Themen, die dazu passen.
 
 Fehlt die Übersetzung wie bei «el azúcar», sucht die Seite eine. Prüfe sie, besonders den Artikel.
 
@@ -29,14 +29,14 @@ el horno = der Ofen ; El horno está muy caliente.
 
 ## Neues Thema
 
-Schreib beim Eintragen in das Feld **Thema** einen Namen, zum Beispiel «Backen». Gibt es ihn noch nicht, entsteht ein neues Thema. Du findest es unter **Themen → Eigene Themen** und kannst es dort gezielt lernen.
+Der Name bei «Worum ging es?» wird zum Thema. Lässt du ihn leer, heisst es nach dem Datum, zum Beispiel «Lektion 30. Dezember». Du findest es unter **Themen → Das lernst du gerade**.
 
 **Mehr Wörter dazu:** Thema öffnen und auf «Wörter dazu» tippen.
 
 ## Ändern und löschen
 
-**Themen → Alle meine Wörter ansehen und suchen → Eigene → Ändern.** Dort kannst du auch das Thema wechseln oder die Karte löschen.
+**Themen → Alle meine Wörter → Eigene → Ändern.** Dort kannst du auch das Thema wechseln oder das Wort löschen.
 
 ## Fertige Themen ein- und ausschalten
 
-Unter **Themen → Dein Lernweg** eine Stufe öffnen und beim Thema auf «Hinzufügen» tippen. Nochmals tippen nimmt es wieder heraus, dein Fortschritt bleibt.
+Unter **Themen → Weitere Themen** eine Gruppe öffnen und beim Thema auf «Dazunehmen» tippen. Nochmals tippen nimmt es wieder heraus, dein Fortschritt bleibt. Ganz unten kannst du die Themen anders ordnen, zum Beispiel nach Niveau.

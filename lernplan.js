@@ -1,5 +1,5 @@
 'use strict';
-const PRO = window.PROFIL || { name: 'Timo', vor: 'sprachen-', datei: 'sprachen.json', lektion: 'Für deine italki-Lektion', quelle: 'italki' }, PV = PRO.vor; // Eigene Version pro Person, siehe anja/profil.js
+const PRO = window.PROFIL || { name: 'Timo', vor: 'sprachen-', datei: 'sprachen.json', nachher: 'Hattest du eine italki-Lektion?', woher: 'Aus der italki-Lektion, einem Lied oder von unterwegs.' }, PV = PRO.vor; // Eigene Version pro Person, siehe anja/profil.js
 // Lernplan: Themen ordnen (Lernweg, Niveau, eigene Gruppen) und Prüfungen vorbereiten
 let ordnung = laden0(PV + 'ordnung') || 'weg';
 function laden0(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
@@ -13,7 +13,7 @@ function sammlung(l, id) { // Gruppe oder Prüfung als grosses Thema zum Lernen
   const p = INH[l].pruefungen.find(x => x.id === id.slice(2)); if (!p) return null;
   const th = p.themen.map(x => INH[l].themen.find(t => t.id === x)); return { id, t: p.t, th, q: [], karten: ohneDoppelte(th.flatMap(t => t.karten)) };
 }
-const themaZeile = x => { const p = Math.round(100 * fortschritt(x)); return `<li class="thema"><a href="#themen/${x.id}"><strong>${esc(x.t)}</strong><span class="soft">${x.eigen ? '' : 'Niveau ' + stufeVon(L, x.id) + ', '}${mz(x.karten.length, 'Wort', 'Wörter')}${p ? ', ' + p + ' % gelernt' : ''}</span><span class="balken"><i style="width:${p}%"></i></span></a>${x.eigen ? '<span></span>' : schalter(x)}</li>`; };
+const themaZeile = x => { const p = Math.round(100 * fortschritt(x)); return `<li class="thema"><a href="#themen/${x.id}"><strong>${esc(x.t)}</strong><span class="soft">${mz(x.karten.length, 'Wort', 'Wörter')}${p ? ', ' + p + ' % gelernt' : ''}</span>${p ? `<span class="balken"><i style="width:${p}%"></i></span>` : ''}</a>${x.eigen ? '<span></span>' : schalter(x)}</li>`; };
 function ordnungsWahl() { return `<div class="wahl" role="group" aria-label="Themen ordnen">${[['weg', 'Lernweg'], ['niveau', 'Niveau'], ['meine', 'Meine Gruppen']].map(([k, t]) => `<button data-ord="${k}" aria-pressed="${ordnung === k}">${t}</button>`).join('')}</div>`; }
 function meineListe() {
   const G = meineGruppen(L);
@@ -34,8 +34,9 @@ function gruppeSeite(id, bearbeiten) {
 function zielKarte() {
   const p = PRO.pruefung && INH[PRO.pruefung[0]].pruefungen.find(x => x.id === PRO.pruefung[1]); if (!p || L !== PRO.pruefung[0]) return '';
   const d = set('pdat', ''), tage = d ? Math.round((Date.parse(d) - Date.parse(K.tag())) / 864e5) : null, i = p.auf.findIndex((_, n) => !doc.g[pKey(p, n)]), b = bereit(p);
-  return `<section class="ziel"><div><h2>${esc(p.t)}</h2><p>${tage === null ? 'Trag dein Prüfungsdatum ein, dann läuft der Countdown.' : tage > 1 ? `<strong class="gross">${tage > 27 ? Math.floor(tage / 7) + ' Wochen' : tage + ' Tage'}</strong> bis zur Prüfung` : tage === 1 ? 'Morgen ist es so weit. Heute nur noch locker üben.' : tage === 0 ? 'Heute ist Prüfung. Viel Erfolg!' : 'Die Prüfung ist vorbei. Trag ein neues Datum ein, wenn du magst.'}</p><p style="margin-top:12px">${b} % vorbereitet<span class="balken"><i style="width:${b}%"></i></span></p></div>
-  <div><div class="reihe" style="margin-top:0"><a class="btn klein" href="#themen/p-${p.id}${i >= 0 ? '/' + i : ''}">${i >= 0 ? 'Nächste Übung: ' + esc(p.auf[i].t.split(':')[0]) : 'Übungen wiederholen'}</a><a class="btn klein hell" href="#themen/p-${p.id}">Alles zur Prüfung</a></div><label class="feld" for="pdat">Prüfungsdatum</label><input type="date" id="pdat" value="${esc(d)}"></div></section>`;
+  const zeit = tage === null ? '' : tage > 27 ? 'Noch ' + Math.floor(tage / 7) + ' Wochen' : tage > 1 ? 'Noch ' + tage + ' Tage' : tage === 1 ? 'Morgen ist es so weit' : tage === 0 ? 'Heute. Viel Erfolg!' : 'Vorbei. Trag ein neues Datum ein.';
+  return `<section class="ziel"><div class="zielkopf"><h2>${esc(p.t)}</h2><strong>${zeit}</strong></div><span class="balken" role="img" aria-label="${b} Prozent vorbereitet"><i style="width:${b}%"></i></span><div class="reihe"><a class="btn klein" href="#themen/p-${p.id}${i >= 0 ? '/' + i : ''}">${i >= 0 ? 'Nächste Prüfungsübung' : 'Übungen wiederholen'}</a><a class="link inzeile" href="#themen/p-${p.id}">Alles zur Prüfung</a></div>
+  <details class="falt" ${d ? '' : 'open'}><summary>${d ? 'Prüfungsdatum ändern' : 'Wann ist deine Prüfung?'}</summary><label class="sr" for="pdat">Prüfungsdatum</label><input type="date" id="pdat" value="${esc(d)}"></details></section>`;
 }
 document.addEventListener('change', e => { if (e.target.id === 'pdat' && (!e.target.value || /^\d{4}-\d\d-\d\d$/.test(e.target.value))) { setze('pdat', e.target.value); neuMalen('#pdat'); } });
 

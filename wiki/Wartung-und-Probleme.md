@@ -12,7 +12,7 @@ Die Seite braucht fast keine Pflege: kein Server, keine Pakete, keine Updates.
 | Problem | Lösung |
 |---|---|
 | Alte Version sichtbar | 10 Minuten warten, dann neu laden. Bei der App: ganz schliessen und neu öffnen |
-| «Abgleich prüfen» | Oben rechts antippen, unter «Mehr» steht der genaue Grund |
+| «Abgleich prüfen» | Oben rechts antippen, in den Einstellungen steht der genaue Grund |
 | «Der Schlüssel sieht das Repo nicht» | Auf GitHub beim Schlüssel `sprachen-daten` auswählen |
 | «Der Schlüssel darf nicht schreiben» | Beim Schlüssel «Contents» auf «Read and write» stellen |
 | Kein Ton auf dem iPhone | Stummschalter und Lautstärke prüfen |

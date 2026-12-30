@@ -52,15 +52,7 @@ main{border-top:8px solid var(--c)}
 .btn.klein{min-height:44px;padding:8px 16px;line-height:1.25;font-size:16px}
 .btn:active{transform:translateY(1px)}
 .btn[disabled]{opacity:.45;cursor:default}
-.kasten{display:grid;grid-template-columns:repeat(5,1fr);max-width:640px}
-.fach{display:flex;flex-direction:column;justify-content:flex-end;min-height:118px}
-.stapel{margin:0 5px;background:#fff;color:#1C1C1C;border-radius:5px 5px 0 0;position:relative;text-align:center;font:700 21px/34px var(--disp);background-image:repeating-linear-gradient(#fff 0 6px,#CBD3CD 6px 7px);background-position:0 34px}
-.stapel b{display:block;background:#fff;border-radius:5px 5px 0 0;border-bottom:2px solid var(--schlecht);height:34px}
-.stapel.leer{background:none;color:transparent}.stapel.leer b{background:none;border-color:transparent}
-.front{background:var(--tief);color:var(--on);padding:9px 2px 12px;text-align:center;font-size:13px;line-height:1.25;border-left:1px solid var(--c);position:relative}
-.front b{display:block;font:600 16px/1.2 var(--disp)}
-.fach:first-child .front{border-left:0}
-.zwei-sp{display:grid;gap:32px}
+.zwei-sp{display:grid;gap:14px}
 .block h2{margin-bottom:10px}
 .woche{display:flex;gap:6px;margin-top:4px}
 .woche li{flex:1;text-align:center;font-size:14px;color:var(--soft)}
@@ -119,7 +111,8 @@ th{font-weight:650}
 .opt .ja{background:var(--gut);color:#fff;box-shadow:none}.opt .nein{background:#fff;color:var(--schlecht);box-shadow:inset 0 0 0 2px var(--schlecht);text-decoration:line-through}
 .vor{padding:14px 0;display:grid;gap:8px;grid-template-columns:1fr 1fr 44px;align-items:start}
 .vor input{margin:0}
-.vor .weg{height:48px;font-size:22px}
+.vor .weg{display:block;margin:0;padding:0;height:48px;font-size:22px}
+@media (max-width:520px){.vor{grid-template-columns:1fr 44px}.vor input:first-child{font-weight:650}.vor [data-vd]{grid-column:1;grid-row:2}}
 .vor .info{grid-column:1/-1;font-size:15px;color:var(--soft);margin:0}
 .leerzustand{padding:28px 0;max-width:36em}
 .mehr-bl{border-top:1px solid var(--line);padding:22px 0}
@@ -139,16 +132,13 @@ th{font-weight:650}
 /* Tinto und die Startseite */
 .btn.gross{min-height:60px;font-size:21px;padding:0 30px;font-family:var(--disp);font-weight:700}
 .held .start{margin:18px 0 6px}
-.mehrarten{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;font-size:16px}
-.mehrarten button{min-height:44px;font-weight:650;text-decoration:underline;text-underline-offset:4px}
-.regal{pointer-events:none;position:relative;max-width:640px;padding-top:66px;margin-top:4px}
-.regal .fach{min-height:80px;position:relative;z-index:1;pointer-events:none}
-.tinto{pointer-events:auto;position:absolute;right:5%;bottom:52px;width:146px}
+.regal{display:flex;justify-content:flex-end;align-items:flex-end;gap:10px;padding-right:3%;margin-top:-6px}
+.tinto{width:146px;flex:none;margin-bottom:-1px}
 .tinto svg{display:block;width:100%}
 .tinto:active svg{transform:translateY(5px)}
 .auge{transform-origin:center 61px;transform-box:view-box;animation:blinzeln 6s infinite}
 @keyframes blinzeln{0%,95%,100%{transform:none}97%{transform:scaleY(.08)}}
-.blase{position:absolute;z-index:2;right:calc(5% + 152px);bottom:72px;max-width:180px;background:#fff;color:#1C1C1C;border-radius:14px 14px 2px 14px;padding:10px 14px;font-size:15px;line-height:1.35}
+.blase{max-width:180px;margin-bottom:52px;background:#fff;color:#1C1C1C;border-radius:14px 14px 2px 14px;padding:10px 14px;font-size:15px;line-height:1.35}
 .weg{display:flex;align-items:center;margin:20px 0 18px}
 .weg i{flex:1;height:4px;background:#CBD3CD;position:relative}
 .weg i:first-child{flex:0 0 0}
@@ -163,17 +153,18 @@ th{font-weight:650}
 .post{background:#fff;color:#1C1C1C;border-radius:4px;padding:16px 10px 16px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);border-bottom:5px solid var(--c)}
 .post b{font:700 21px/1.2 var(--disp)}.post p{margin:4px 0 0;font-size:17px}.post .soft{font-size:15px}
 #lernen .post{border-color:#fff;border-bottom-color:#B3261E}
-.ziel{display:grid;gap:18px 40px;background:var(--hell);border-radius:8px;padding:20px 18px;margin-bottom:32px}
+.ziel{display:grid;gap:12px;background:var(--hell);border-radius:8px;padding:20px 18px;margin-bottom:14px}
 .ziel .gross{font:700 34px/1.1 var(--disp)}
 input[type=date]{border:1.5px solid #8A928C;border-radius:7px;background:#fff;padding:9px 12px;font-size:17px;margin-top:6px;min-height:48px;max-width:100%}
 .uebung label{display:block}
 /* Spielen */
-.spiele{display:grid;gap:10px;margin-top:18px}
-.spiel{display:grid;grid-template-columns:1fr auto;gap:0 14px;width:100%;text-align:left;background:#fff;border-radius:8px;padding:15px 18px;box-shadow:inset 0 0 0 1.5px var(--line)}
-.spiel strong{font:700 20px/1.25 var(--disp)}.spiel span{grid-column:1;color:var(--soft);font-size:16px}
-.spiel em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-weight:650;font-size:15px;color:var(--ct);text-align:right}
-.spiele li:first-child .spiel{background:var(--c);color:var(--on);box-shadow:none;padding:20px 18px}
-.spiele li:first-child .spiel strong{font-size:25px}.spiele li:first-child .spiel span{color:inherit}
+.spiele{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:12px}.spiele.drei{grid-template-columns:repeat(3,1fr)}
+.spiele li{display:grid}
+.spiel{display:flex;flex-direction:column;justify-content:center;gap:3px;width:100%;min-height:84px;text-align:left;background:#fff;border-radius:8px;padding:12px 14px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.spiel:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.spiel strong{font:700 19px/1.2 var(--disp)}.spiel span{color:var(--soft);font-size:15px;line-height:1.3}
+.spiel em{font-style:normal;font-weight:650;font-size:14px;color:var(--ct)}
+.drei .spiel{padding:12px 10px;text-align:center;align-items:center}
 .titel{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.minikater{width:84px;flex:none}.minikater svg{display:block}
 .story{margin:10px 0 30px;max-width:40em}
 .story button{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:7px;font-size:20px;line-height:1.4}
@@ -216,8 +207,31 @@ input[type=date]{border:1.5px solid #8A928C;border-radius:7px;background:#fff;pa
 #auhr{font:700 24px/1 var(--disp);font-variant-numeric:tabular-nums}
 .satz td{vertical-align:top}
 
+/* Einfache Seiten */
+.kopf .sync{margin-left:auto}.sync:not(.ok):not(.busy):not(.err){display:none}
+.gang{width:44px;height:44px;display:grid;place-items:center;color:var(--ink);border-radius:50%;margin-right:-8px}
+.gang svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.kachel{background:#fff;border-radius:8px;padding:18px 18px 16px}
+.kachel h2{margin-bottom:6px}.kachel .woche{margin:12px 0 6px}
+.inzeile{display:inline-flex;align-items:center}
+.reihe .btn.breit{flex:1 1 260px;max-width:420px}
+.zw{margin-top:30px}
+.ziel .zielkopf{display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:space-between;align-items:baseline}.zielkopf strong{font:700 18px/1.3 var(--disp)}
+.ziel .balken{max-width:none;margin:0;background:#fff}
+.falt{border-top:1px solid var(--line);margin-top:22px;padding:4px 0}
+.falt summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;font-weight:650;list-style:none}
+.falt summary::-webkit-details-marker{display:none}
+.falt summary::after{content:"";width:9px;height:9px;border-right:2.5px solid var(--ct);border-bottom:2.5px solid var(--ct);transform:rotate(45deg);margin:0 6px 4px 0;flex:none;transition:transform .15s}
+.falt[open] summary::after{transform:rotate(225deg);margin-bottom:-4px}
+.falt>p,.falt>ol{max-width:38em;padding-bottom:14px}.falt ol{list-style:decimal;padding-left:22px}.falt ol li{padding:3px 0}
+.falt.gross{margin:0}.falt.gross:last-child{border-bottom:1px solid var(--line)}.falt.gross summary{min-height:68px;font:650 18px/1.3 var(--disp)}.falt.gross small{display:block;font:400 15px/1.35 var(--text);color:var(--soft)}
+.falt.gross[open]{padding-bottom:20px}.ziel .falt{border-top:0;margin:0;padding:0}.ziel .falt summary{justify-content:flex-start}
+.zeilenwahl{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;margin-top:12px}
+.stufen{margin-top:18px;display:grid;gap:18px;max-width:560px}
+.stufen li{display:grid;grid-template-columns:1fr auto;align-items:baseline}.stufen strong{font:700 20px/1.25 var(--disp)}.stufen .soft{grid-row:2}.stufen b{grid-column:2;grid-row:1/3;font:700 28px/1 var(--disp);align-self:center}.stufen .balken{grid-column:1/-1;max-width:none}
+
 /* Navigation */
-.nav{position:fixed;z-index:5;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav{position:fixed;z-index:5;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;font-size:13px;font-weight:600;color:var(--soft);text-decoration:none}
 .nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .nav a[aria-current]{color:var(--ink);box-shadow:inset 0 4px var(--c)}
@@ -275,11 +289,11 @@ input[type=date]{border:1.5px solid #8A928C;border-radius:7px;background:#fff;pa
  .nav a[aria-current]{background:#fff;box-shadow:inset 5px 0 var(--c)}
  .nav .plus svg{width:32px;height:28px;margin-left:-4px;margin-right:-4px}
  h1{font-size:38px}.hakenl:not(.eins){grid-template-columns:1fr 1fr}
- .zwei-sp{grid-template-columns:1fr 1fr;gap:44px}.ziel{grid-template-columns:1fr 1fr;padding:24px 26px}
- .regal{max-width:none;margin-top:-50px}.tinto{bottom:58px;width:176px}.blase{right:calc(5% + 186px);bottom:96px;max-width:240px}.spiele{grid-template-columns:1fr 1fr}.spiele li:first-child{grid-column:1/-1}
- .kasten{max-width:none}.front{font-size:15px}.front b{font-size:18px}
+ .zwei-sp{grid-template-columns:1fr 1fr;gap:18px}.ziel{padding:24px 26px}.kachel{padding:22px 24px 18px;box-shadow:inset 0 0 0 1.5px var(--line)}
+ .regal{margin-top:-96px}.tinto{width:176px}.blase{max-width:240px;margin-bottom:76px}.spiele{grid-template-columns:repeat(4,1fr)}
  #toast{bottom:32px}
 }
 @media (max-width:480px){.wahl button{padding:0 11px;font-size:15px}}
+@media (max-width:360px){.drei .spiel{padding:10px 4px}.drei strong{font-size:17px}}
 @media (max-width:380px){.sync span{max-width:110px;line-height:1.2}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

@@ -1,46 +1,41 @@
 # So funktioniert es
 
-## Die 5-Minuten-Runde
+## Die vier Bereiche
 
-«Los, 5 Minuten» mischt fällige und neue Wörter mit Hören, Sprechen, Schreiben, Paaren und einem Satz. Du musst nichts auswählen. Was du falsch hast, kommt am Schluss nochmals.
-
-## Die fünf Fächer
-
-Jede Karte liegt in einem Fach. Weisst du sie, rückt sie weiter und kommt später wieder.
-
-| Fach | Karte kommt wieder nach |
+| Bereich | Wofür |
 |---|---|
-| 1 | 1 Tag |
-| 2 | 2 Tagen |
-| 3 | 5 Tagen |
-| 4 | 12 Tagen |
-| 5 | 30 Tagen |
+| **Lernen** | Ein Knopf, fünf Minuten. Die Seite wählt aus, was dran ist. |
+| **Eintragen** | Nach der italki-Lektion: Thema und neue Wörter eintragen. |
+| **Themen** | Fertige Themen dazunehmen oder suchen. |
+| **Üben** | Karten, Spiele, Geschichten, Dialoge, Grammatik, Aussprache, Prüfung. |
 
-- **Nochmal:** Die Karte geht zurück ins Fach 1.
-- **Einfach:** Die Karte überspringt ein Fach.
-- **Neue Wörter:** Pro Tag und Sprache kommen höchstens 10 neue aus den fertigen Themen, einstellbar unter «Mehr». Deine eigenen Wörter kommen immer sofort. Spielst du nach dem Tageslimit weiter, kommen pro 5-Minuten-Runde noch bis zu 2 neue dazu.
+Oben rechts sind die Einstellungen.
 
-## Der Lernweg
+## Rund um die italki-Lektion
 
-Die fertigen Themen sind in Stufen geordnet, von «Zuerst reden» bis «Weiter auf A2». Gehen dir die neuen Wörter aus, schlägt die Startseite das nächste Thema vor. Du kannst jederzeit ein anderes wählen.
+1. **Vorher:** Auf der Startseite «Nächste Lektion vorbereiten» antippen, Thema wählen, Fragen anhören und laut antworten. «Notizen für die Lehrperson kopieren» schreibt alles auf Spanisch, Französisch oder Englisch zusammen.
+2. **Nachher:** «Wörter eintragen». Zuerst das Thema, dann ein Wort pro Zeile. Die Übersetzung findet die Seite.
+3. **Dazu passend:** Nach dem Speichern zeigt die Seite fertige Themen und Grammatik, die zum Lektionsthema passen. Weisst du nur noch das Thema, lass die Wörter leer.
 
-## Bereiche
+## Wann kommt ein Wort wieder?
 
-| Bereich | Was du dort findest |
+| Stand | Wort kommt wieder nach |
 |---|---|
-| **Heute** | 5-Minuten-Runde, Mission, Geschichte, Dialog, Fragen für italki |
-| **Spielen** | Paare finden, Blitz, Satz bauen, Gutes Ohr, Geschichten, Dialoge |
-| **Eintragen** | Eigene Wörter und Themen |
-| **Themen** | Wörter, Grammatik und Aussprache |
-| **Mehr** | Abgleich, Einstellungen, Sicherung |
+| Frisch | 1 bis 2 Tagen |
+| Sitzt bald | 5 Tagen |
+| Sitzt | 12 bis 30 Tagen |
 
-## Tinto und die Reise
+- **Nochmal:** Das Wort kommt gleich nochmals und morgen wieder.
+- **Einfach:** Das Wort überspringt eine Stufe.
+- **Neue Wörter:** Pro Tag und Sprache kommen höchstens 10 aus den fertigen Themen, einstellbar oben rechts. Eigene Wörter kommen immer sofort.
 
-Jede beendete Runde bringt Kater Tinto weiter. Nach je 3 Runden schreibt er eine Postkarte aus einem neuen Ort. Pausen kosten nichts, die Reise geht einfach weiter.
+## Die Stimme
 
-## Gut zu wissen
-
+- Fertige Inhalte sind aufgenommen, Spanisch mit lateinamerikanischer Aussprache.
+- **Eigene Wörter:** Am ersten Tag liest das Gerät sie vor. Um Mitternacht erstellt eine geplante Aufgabe von Claude die Aufnahmen und legt sie in die private Ablage `sprachen-daten`. Beim nächsten Abgleich holt die Seite sie. Dafür muss der Abgleich eingerichtet sein.
 - Tippe zweimal auf den Lautsprecher, dann spricht die Stimme langsam.
-- «Notizen für die Lektion kopieren» stellt deine schwierigen und neuen Wörter für die italki-Lehrperson zusammen.
 - «Mich aufnehmen» bleibt nur auf dem Gerät. Die Aufnahme ist weg, sobald du die Seite wechselst.
-- Die fertigen Inhalte sind vertont, Spanisch mit lateinamerikanischer Aussprache. Eigene Wörter liest die Stimme deines Geräts vor.
+
+## Tinto
+
+Jede beendete Runde bringt Kater Tinto weiter. Nach je 3 Runden schreibt er eine Postkarte. Du findest sie unter «Mein Fortschritt».
