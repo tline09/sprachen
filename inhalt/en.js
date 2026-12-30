@@ -1,5 +1,25 @@
-// Englisch B2. Zeile: Wort | Deutsch | Beispielsatz
+// Englisch B2, amerikanisch. Zeile: Wort | Deutsch | Beispielsatz
 (window.INHALT = window.INHALT || {}).en = { themen: [
+{ id: 'alltagus', t: 'Locker reden wie in den USA', w: `
+what's up?|was läuft? wie gehts?|Hey, what's up? – Not much, you?
+how's it going?|wie läufts?|Hi there, how's it going?
+no worries|kein Problem|Sorry I'm late. – No worries.
+sounds good|klingt gut, einverstanden|Lunch at noon? – Sounds good.
+I'm good|nein danke; mir geht es gut|More coffee? – I'm good, thanks.
+to grab a coffee|einen Kaffee holen gehen|Do you want to grab a coffee?
+to hang out|zusammen Zeit verbringen|We hung out at the lake all day.
+kind of|irgendwie, ein bisschen|I'm kind of tired.
+I guess|ich denke schon, wahrscheinlich|I guess you're right.
+to figure something out|etwas herausfinden, lösen|Don't worry, we'll figure it out.
+that makes sense|das leuchtet ein|Oh, that makes sense now.
+for sure|auf jeden Fall|Are you coming? – For sure!
+my bad|mein Fehler|My bad, I forgot to call you.
+to be broke|pleite sein|I'm broke until Friday.
+check, please|die Rechnung, bitte|Excuse me, check, please.
+restroom|Toilette (öffentlich)|Where's the restroom?
+to have a good one|einen schönen Tag haben (Abschied)|See you later, have a good one!
+awesome|super, grossartig|You got the job? That's awesome!`,
+ q: ['What have you been up to lately?', 'What do you like to do on weekends?', 'Have you ever been to the States?', 'What\'s the best meal you\'ve had recently?'] },
 { id: 'meetings', t: 'Sitzungen leiten', w: `
 to chair a meeting|eine Sitzung leiten|Who is chairing the meeting today?
 agenda|Traktandenliste, Tagesordnung|Let's stick to the agenda.
@@ -47,7 +67,7 @@ to forward|weiterleiten|I'll forward you the message.
 in advance|im Voraus|Thank you in advance for your support.
 to keep someone posted|jemanden auf dem Laufenden halten|I'll keep you posted.
 to reschedule|einen neuen Termin finden|Could we reschedule our call?
-kind regards|freundliche Grüsse|Kind regards, Timo
+best regards|freundliche Grüsse|Best regards, Timo
 by the end of the week|bis Ende Woche|I need your answer by the end of the week.`,
  q: ['Which emails do you write in English?', 'How do you politely remind someone who hasn\'t replied?', 'Is email still useful, or is chat better?', 'Describe an email that caused a misunderstanding.'] },
 { id: 'it', t: 'IT und Sicherheit', w: `
@@ -78,7 +98,7 @@ to keep up with|mithalten, Schritt halten mit|It's hard to keep up with new tech
 strength|Stärke|Focus on your strengths.
 weakness|Schwäche|Everyone has a weakness.
 to improve|sich verbessern|My English has improved a lot.
-to pass an exam|eine Prüfung bestehen|She passed the exam at the first attempt.
+to pass an exam|eine Prüfung bestehen|She passed the exam on the first try.
 to fail|scheitern, durchfallen|It's fine to fail if you learn from it.
 to assess|beurteilen, bewerten|How do you assess their progress?
 patience|Geduld|Teaching takes patience.
@@ -132,9 +152,9 @@ to get along with|auskommen mit|I get along with my colleagues.
 to look forward to|sich freuen auf|I'm looking forward to seeing you.
 to turn out|sich herausstellen|It turned out to be easy.
 to take over|übernehmen|Who will take over the project?
-to call off|absagen|They called off the match.
+to call off|absagen|They called off the game.
 to set up|einrichten, aufbauen|I set up the new laptop.
-to pick up|abholen; (nebenbei) lernen|I picked up some Spanish on holiday.
+to pick up|abholen; (nebenbei) lernen|I picked up some Spanish on vacation.
 to run into|zufällig treffen, stossen auf|I ran into an old friend.
 to point out|darauf hinweisen|He pointed out a mistake.`,
  q: ['What have you been putting off lately?', 'What are you looking forward to?', 'Tell me about a trip where you ended up somewhere unexpected.', 'Have you ever set up something of your own?'] },
@@ -147,11 +167,11 @@ to become|werden|She became a teacher.
 sensible|vernünftig|That's a sensible decision.
 sensitive|empfindlich, sensibel|This is a sensitive topic.
 chef|Koch, Köchin|The chef cooked it himself.
-boss|Chef, Vorgesetzter|My boss is on holiday.
+boss|Chef, Vorgesetzter|My boss is on vacation.
 brave|mutig|It was brave to say that.
 well-behaved|brav, artig|The dog is well-behaved.
-gymnasium|Turnhalle|The match is in the gymnasium.
-mobile phone|Handy|I left my mobile phone at home.
+gymnasium|Turnhalle|The game is in the gymnasium.
+cell phone|Handy|I left my cell phone at home.
 handy|praktisch|That's a handy little tool.
 opinion|Meinung|What's your opinion?
 to mean|bedeuten, meinen (ausdrücken wollen)|What do you mean?
@@ -193,7 +213,7 @@ injury|Verletzung|He had to stop because of an injury.
 to stay motivated|motiviert bleiben|How do you stay motivated?
 to capture|festhalten, einfangen (Foto)|The photo captures the mood perfectly.
 to unwind|abschalten, entspannen|I read to unwind.
-to be keen on|begeistert sein von|I'm keen on photography.
+to be into something|auf etwas stehen, etwas sehr mögen|I'm really into photography.
 once in a while|ab und zu|We eat out once in a while.`,
  q: ['Describe the best trip you have ever taken.', 'How do you prepare for a big sporting goal?', 'What do you do to unwind?', 'What makes a good photo?'] },
 { id: 'idiome', t: 'Redewendungen', w: `
@@ -222,14 +242,14 @@ to reduce waste|Abfall vermeiden|We try to reduce waste at home.
 inequality|Ungleichheit|Inequality is growing in many countries.
 to participate in|teilnehmen an|Everyone can participate in the event.
 inclusive|einschliessend, inklusiv|They created an inclusive workplace.
-to afford|sich leisten können|Many people can't afford a flat here.
+to afford|sich leisten können|Many people can't afford an apartment here.
 cost of living|Lebenshaltungskosten|The cost of living in Switzerland is high.
 healthcare|Gesundheitswesen|Healthcare is expensive.
 to vote|abstimmen, wählen|The Swiss vote several times a year.
 artificial intelligence|künstliche Intelligenz|Artificial intelligence is changing many jobs.
 to have an impact on|sich auswirken auf|Small habits have an impact on your health.
 to raise money|Geld sammeln|They raised money for a good cause.
-non-profit organisation|gemeinnützige Organisation|She works for a non-profit organisation.
+nonprofit organization|gemeinnützige Organisation|She works for a nonprofit organization.
 volunteer|Freiwillige, freiwillig arbeiten|He is a volunteer at the animal shelter.`,
  q: ['How will artificial intelligence change your job?', 'What do you do for the environment?', 'How does voting work in Switzerland?', 'What would make society fairer?'] }
 ],

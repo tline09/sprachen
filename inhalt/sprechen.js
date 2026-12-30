@@ -70,6 +70,28 @@ el tintico|ein kleiner schwarzer Kaffee|¿Tomamos un tintico?
 hágale|nur zu, machen Sie|¿Puedo entrar? – Hágale.
 me hace falta ...|ich vermisse ...|Me hace falta mi familia.`,
  q: ['¿Qué palabras colombianas te gustan más?', '¿Cuál es la comida típica de su región?', '¿Qué ciudad de Colombia me recomienda?', '¿Cuándo usan ustedes «tú» y cuándo «usted»?'] },
+{ id: 'mexiko', t: 'Typisch Mexiko', w: `
+¿qué onda?|was läuft? (unter Freunden)|¡Hola! ¿Qué onda?
+¿mande?|wie bitte? (höflich)|¿Mande? No escuché bien.
+¡qué padre!|wie toll! cool!|¿Vives en la playa? ¡Qué padre!
+güey|Alter, Kumpel (nur unter Freunden)|¿Qué onda, güey?
+órale|okay, los; wow|¿Vamos? – ¡Órale!
+no manches|das gibt es doch nicht! (harmlos)|¿Cuesta mil pesos? ¡No manches!
+provecho|guten Appetit|Buenas tardes, provecho.
+la neta|die Wahrheit, ehrlich gesagt|La neta, estoy cansado.
+¿pica mucho?|ist es sehr scharf?|Disculpe, ¿esta salsa pica mucho?
+sin chile, por favor|ohne Chili, bitte|Dos tacos sin chile, por favor.
+¿me da ..., por favor?|geben Sie mir bitte ...?|¿Me da dos tacos, por favor?
+el antojito|der Snack, die Kleinigkeit von der Strasse|Los antojitos de aquí son muy ricos.
+la lana|das Geld (umgangssprachlich)|No tengo lana.
+el camión|der (Stadt-)Bus in Mexiko|Tomo el camión al centro.
+el boleto|das Billett, das Ticket (Mexiko)|Un boleto para Oaxaca, por favor.
+la computadora|der Computer (Mexiko)|Mi computadora es vieja.
+la recámara|das Schlafzimmer (Mexiko)|La casa tiene dos recámaras.
+ándale|genau; los, mach schon|¡Ándale, vamos tarde!
+la chamba|die Arbeit, der Job (umgangssprachlich)|Tengo mucha chamba hoy.
+el popote|der Trinkhalm (Mexiko)|Un jugo sin popote, por favor.`,
+ q: ['¿Qué palabras son diferentes en México y en Colombia?', '¿Te gusta la comida picante?', '¿Qué quieres ver en México?', 'Pide dos tacos y algo de beber.'] },
 { id: 'bausteine', t: 'Satzbausteine zum schnellen Reden', w: `
 quiero ... + Verb|ich will, ich möchte ...|Quiero comer algo.
 me gustaría ... + Verb|ich würde gern ...|Me gustaría ver el mar.
@@ -170,7 +192,7 @@ I.fr.dialoge = [
 { id: 'apotheke', t: 'In der Apotheke', z: [['a', 'Bonjour, je peux vous aider ?', 'Guten Tag, kann ich Ihnen helfen?'], ['i', 'J\'ai mal à la tête depuis hier.', 'Ich habe seit gestern Kopfschmerzen.'], ['a', 'Vous avez de la fièvre ?', 'Haben Sie Fieber?'], ['i', 'Non, je ne crois pas.', 'Nein, ich glaube nicht.'], ['a', 'Vous êtes allergique à un médicament ?', 'Sind Sie auf ein Medikament allergisch?'], ['i', 'Non. Qu\'est-ce que vous me conseillez ?', 'Nein. Was empfehlen Sie mir?'], ['a', 'Ceci peut vous aider. Ça fait six euros.', 'Das kann Ihnen helfen. Das macht sechs Euro.'], ['i', 'Merci. Vous acceptez la carte ?', 'Danke. Nehmen Sie Karte?']] }
 ];
 I.en.dialoge = [
-{ id: 'konferenz', t: 'Smalltalk an einem Anlass', z: [['a', 'Hi, I don\'t think we\'ve met. I\'m Sarah.', 'Hallo, ich glaube, wir kennen uns noch nicht. Ich bin Sarah.'], ['i', 'Nice to meet you, Sarah. I\'m Timo. What brings you here?', 'Freut mich, Sarah. Ich bin Timo. Was führt dich hierher?'], ['a', 'I work in education and wanted to hear the talk on AI. And you?', 'Ich arbeite im Bildungsbereich und wollte den Vortrag über KI hören. Und du?'], ['i', 'I run an IT team and train apprentices, so it\'s right up my street.', 'Ich leite ein IT-Team und bilde Lernende aus, das passt also genau zu mir.'], ['a', 'Apprentices? How does that work in Switzerland?', 'Lernende? Wie funktioniert das in der Schweiz?'], ['i', 'They spend most of the week at work and one or two days at school.', 'Sie sind den grössten Teil der Woche im Betrieb und ein bis zwei Tage in der Schule.'], ['a', 'That sounds like a great system.', 'Das klingt nach einem tollen System.'], ['i', 'It is. Shall we grab a coffee before the next session?', 'Ist es auch. Holen wir uns einen Kaffee vor dem nächsten Teil?']] },
+{ id: 'konferenz', t: 'Smalltalk an einem Anlass', z: [['a', 'Hi, I don\'t think we\'ve met. I\'m Sarah.', 'Hallo, ich glaube, wir kennen uns noch nicht. Ich bin Sarah.'], ['i', 'Nice to meet you, Sarah. I\'m Timo. What brings you here?', 'Freut mich, Sarah. Ich bin Timo. Was führt dich hierher?'], ['a', 'I work in education and wanted to hear the talk on AI. And you?', 'Ich arbeite im Bildungsbereich und wollte den Vortrag über KI hören. Und du?'], ['i', 'I run an IT team and train apprentices, so it\'s right up my alley.', 'Ich leite ein IT-Team und bilde Lernende aus, das passt also genau zu mir.'], ['a', 'Apprentices? How does that work in Switzerland?', 'Lernende? Wie funktioniert das in der Schweiz?'], ['i', 'They spend most of the week at work and one or two days at school.', 'Sie sind den grössten Teil der Woche im Betrieb und ein bis zwei Tage in der Schule.'], ['a', 'That sounds like a great system.', 'Das klingt nach einem tollen System.'], ['i', 'It is. Shall we grab a coffee before the next session?', 'Ist es auch. Holen wir uns einen Kaffee vor dem nächsten Teil?']] },
 { id: 'uneinig', t: 'Höflich widersprechen', z: [['a', 'I think we should launch next week.', 'Ich finde, wir sollten nächste Woche starten.'], ['i', 'I see where you\'re coming from, but I\'m a bit concerned about testing.', 'Ich verstehe, was du meinst, aber das Testen macht mir etwas Sorgen.'], ['a', 'We\'ve already lost two weeks, though.', 'Wir haben aber schon zwei Wochen verloren.'], ['i', 'Fair point. What if we start with a small group first?', 'Da hast du recht. Wie wäre es, zuerst mit einer kleinen Gruppe zu starten?'], ['a', 'That could work. How many people?', 'Das könnte gehen. Wie viele Leute?'], ['i', 'Let\'s say ten. That way we can fix problems early on.', 'Sagen wir zehn. So können wir Probleme früh beheben.'], ['a', 'All right, let\'s go with that.', 'Gut, so machen wir es.'], ['i', 'Great, I\'ll sum it up in an email by tomorrow.', 'Super, ich fasse es bis morgen in einer Mail zusammen.']] }
 ];
 })(window.INHALT);

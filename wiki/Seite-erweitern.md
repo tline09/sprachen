@@ -1,0 +1,78 @@
+# Seite erweitern
+
+Für eigene Wörter und Themen reicht die Seite selbst, siehe [Wörter und Themen hinzufügen](Woerter-und-Themen-hinzufuegen.md). Diese Seite ist für fertige Inhalte im Code.
+
+## Aufbau
+
+| Datei | Inhalt |
+|---|---|
+| `inhalt/es.js`, `fr.js`, `en.js` | Themen mit Wörtern, Grammatik |
+| `inhalt/sprechen.js` | Ferien, Smalltalk, Kolumbien, Mexiko, Dialoge |
+| `inhalt/spass.js` | Geschichten, Aussprache, Reise, Missionen |
+| `kern.js` | Fächer, Antworten prüfen, Zusammenführen |
+| `app.js` | Seiten, Karten, Abgleich |
+| `spass.js` | Spiele |
+| `style.css` | Aussehen |
+| `sw.js` | Offline-Betrieb |
+
+## So änderst du etwas
+
+1. Datei auf GitHub öffnen und auf den Stift klicken.
+2. Ändern und mit **Commit changes** speichern.
+3. In `sw.js` die Nummer erhöhen, zum Beispiel `sprachen-4` auf `sprachen-5`.
+4. Nach 1 bis 2 Minuten ist es online.
+
+## Neues Thema mit Wörtern
+
+In `inhalt/es.js` bei `themen: [` einfügen. Eine Zeile ist `Wort|Deutsch|Beispielsatz`.
+
+```js
+{ id: 'backen', t: 'Backen', w: `
+el horno|der Ofen|El horno está muy caliente.
+la harina|das Mehl|Necesito harina.`,
+ q: ['¿Qué te gusta hornear?', '¿Qué pan te gusta más?'] },
+```
+
+- `id`: kurz, klein, ohne Leerschlag und pro Sprache einmalig
+- `q`: Fragen zum Reden
+- Das letzte Wort endet mit einem Backtick und Komma
+
+Änderst du später ein fremdsprachiges Wort, gilt es als neue Karte und startet wieder von vorne. Die deutsche Seite kannst du frei ändern.
+
+## Neuer Dialog
+
+In `inhalt/sprechen.js` bei `I.es.dialoge`. `a` ist die andere Person, `i` bist du.
+
+```js
+{ id: 'markt', t: 'Auf dem Markt', z: [
+  ['a', '¡A la orden!', 'Was darf es sein?'],
+  ['i', '¿Cuánto vale el mango?', 'Wie viel kostet die Mango?']] },
+```
+
+## Neue Geschichte
+
+In `inhalt/spass.js` bei `I.es.geschichten`. Die `id` ist `g` plus die nächste Nummer. Bei den Fragen steht zuerst die richtige Antwort, die Seite mischt selbst.
+
+```js
+{ id: 'g9', t: 'Título', de: 'Titel',
+  s: [['Tinto tiene sueño.', 'Tinto ist müde.']],
+  q: [['¿Cómo está Tinto?', 'Cansado', 'Feliz', 'Enfermo']] },
+```
+
+## Neue Grammatikseite
+
+In `inhalt/es.js` bei `grammatik: [`. `___` ist die Lücke, danach zuerst die richtige Antwort.
+
+```js
+{ id: 'neu', t: 'Titel', p: 'Kurze Erklärung.',
+  tab: [['', 'Spalte 1'], ['yo', 'soy']],
+  ex: [['Yo ___ suizo.', 'soy', 'estoy', 'es']] },
+```
+
+## Häufigster Fehler
+
+Bleibt die Seite leer, fehlt fast immer ein Komma, eine Klammer oder ein Backtick. In JavaScript braucht ein Apostroph innerhalb von `'...'` einen Backslash: `'J\'ai faim'`. In den Wortlisten zwischen Backticks nicht.
+
+## Mit Claude
+
+Am einfachsten: «Füge in Timos Sprachen (Repo tline09/sprachen) ein Spanisch-Thema Backen mit 20 Wörtern hinzu.» Claude ergänzt, testet und veröffentlicht.
