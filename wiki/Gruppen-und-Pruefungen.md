@@ -2,7 +2,7 @@
 
 ## Themen ordnen
 
-Unter **Themen → Fertige Themen** wählst du die Ordnung:
+Unter **Themen**, ganz unten bei «Themen anders ordnen», wählst du die Ordnung:
 
 - **Lernweg:** empfohlene Reihenfolge
 - **Niveau:** A1, A2, B1 oder B2
