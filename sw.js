@@ -1,5 +1,5 @@
 // Offline-Betrieb: mit Internet immer die neuste Version, ohne Internet die gespeicherte.
-const CACHE = 'sprachen-1';
+const CACHE = 'sprachen-2';
 const FILES = ['./', 'index.html', 'style.css', 'kern.js', 'app.js', 'inhalt/es.js', 'inhalt/fr.js', 'inhalt/en.js', 'inhalt/sprechen.js', 'familjen.woff2', 'figtree.woff2', 'manifest.webmanifest', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 // Nur eigene alte Versionen löschen: die Gym-App teilt sich dieselbe Adresse.

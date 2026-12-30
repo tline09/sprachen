@@ -6,7 +6,7 @@ Spanisch und Französisch (A1) und Englisch (B2) lernen: https://tline09.github.
 - **Lernarten:** Karten, Schnell sprechen (gegen die Uhr), Schreiben, Hören
 - **Dialoge** für Ferien und Smalltalk, Gesprächsfragen für italki, Grammatik mit Übungen
 - **Eigene Wörter:** eine Liste einfügen, fehlende Übersetzungen werden vorgeschlagen (MyMemory)
-- **Abgleich:** Datei `sprachen.json` im privaten Repo `tline09/gymplan-daten`, gleicher Schlüssel wie bei der Gym-App. Der Schlüssel bleibt im Browser und gehört nie in dieses Repo.
+- **Abgleich:** Datei `sprachen.json` im privaten Repo `tline09/sprachen-daten`, mit eigenem Schlüssel (Contents: Read and write, nur dieses Repo). Der Schlüssel bleibt im Browser und gehört nie in dieses Repo.
 - **Offline** nutzbar und als App installierbar
 
 ## Aufbau
