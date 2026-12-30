@@ -5,7 +5,8 @@
   const tag = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   const plus = (t, n) => { const [y, m, d] = t.split('-').map(Number); return tag(new Date(y, m - 1, d + n)); };
   const putz = s => String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/\([^)]*\)/g, ' ').replace(/\+ (verb|nomen)/g, ' ').replace(/[¿?¡!.,;:«»"…]/g, ' ').replace(/\s+/g, ' ').trim();
-  const flach = s => putz(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').replace(/æ/g, 'ae');
+  const merk = new Map(), flach = s => { let r = merk.get(s); if (r === undefined) { r = flach0(s); if (merk.size > 20000) merk.clear(); merk.set(s, r); } return r; };
+  const flach0 = s => putz(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').replace(/æ/g, 'ae');
   const ohneArtikel = s => s.replace(/^(el|la|los|las|un|una|le|les|des|une|to|the|a|an) /, '').replace(/^l'/, '');
   function abstand(a, b) {
     let v = Array.from({ length: b.length + 1 }, (_, i) => i);

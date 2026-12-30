@@ -39,4 +39,4 @@ Schreib beim Eintragen in das Feld **Thema** einen Namen, zum Beispiel «Backen�
 
 ## Fertige Themen ein- und ausschalten
 
-Unter **Themen** bei einem fertigen Thema auf «Hinzufügen» tippen. Nochmals tippen nimmt es wieder heraus, dein Fortschritt bleibt.
+Unter **Themen → Dein Lernweg** eine Stufe öffnen und beim Thema auf «Hinzufügen» tippen. Nochmals tippen nimmt es wieder heraus, dein Fortschritt bleibt.

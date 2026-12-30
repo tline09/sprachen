@@ -7,6 +7,7 @@ Für eigene Wörter und Themen reicht die Seite selbst, siehe [Wörter und Theme
 | Datei | Inhalt |
 |---|---|
 | `inhalt/es.js`, `fr.js`, `en.js` | Themen mit Wörtern, Grammatik |
+| `inhalt/mehr-es.js`, `mehr-fr.js`, `mehr-en.js` | Ausbau: weitere Themen, Grammatik bis A2, Geschichten, Dialoge und der Lernweg |
 | `inhalt/sprechen.js` | Ferien, Smalltalk, Kolumbien, Mexiko, Dialoge |
 | `inhalt/spass.js` | Geschichten, Aussprache, Reise, Missionen |
 | `kern.js` | Fächer, Antworten prüfen, Zusammenführen |
@@ -19,7 +20,7 @@ Für eigene Wörter und Themen reicht die Seite selbst, siehe [Wörter und Theme
 
 1. Datei auf GitHub öffnen und auf den Stift klicken.
 2. Ändern und mit **Commit changes** speichern.
-3. In `sw.js` die Nummer erhöhen, zum Beispiel `sprachen-4` auf `sprachen-5`.
+3. In `sw.js` die Nummer erhöhen, zum Beispiel `sprachen-5` auf `sprachen-6`.
 4. Nach 1 bis 2 Minuten ist es online.
 
 ## Neues Thema mit Wörtern
@@ -39,6 +40,10 @@ la harina|das Mehl|Necesito harina.`,
 
 Änderst du später ein fremdsprachiges Wort, gilt es als neue Karte und startet wieder von vorne. Die deutsche Seite kannst du frei ändern.
 
+## Thema in den Lernweg einordnen
+
+Ein neues Thema erscheint von selbst unter «Weitere». Soll es in eine Stufe, trag seine `id` am Schluss von `inhalt/mehr-es.js` in der passenden Liste `ids` ein. Die Reihenfolge dort ist die Reihenfolge auf der Seite.
+
 ## Neuer Dialog
 
 In `inhalt/sprechen.js` bei `I.es.dialoge`. `a` ist die andere Person, `i` bist du.
@@ -51,10 +56,10 @@ In `inhalt/sprechen.js` bei `I.es.dialoge`. `a` ist die andere Person, `i` bist 
 
 ## Neue Geschichte
 
-In `inhalt/spass.js` bei `I.es.geschichten`. Die `id` ist `g` plus die nächste Nummer. Bei den Fragen steht zuerst die richtige Antwort, die Seite mischt selbst.
+In `inhalt/spass.js` bei `I.es.geschichten`. Die `id` ist `g` plus die nächste freie Nummer. Achtung, weitere Geschichten stehen in den Dateien `mehr-…`. Bei den Fragen steht zuerst die richtige Antwort, die Seite mischt selbst.
 
 ```js
-{ id: 'g9', t: 'Título', de: 'Titel',
+{ id: 'g17', t: 'Título', de: 'Titel',
   s: [['Tinto tiene sueño.', 'Tinto ist müde.']],
   q: [['¿Cómo está Tinto?', 'Cansado', 'Feliz', 'Enfermo']] },
 ```

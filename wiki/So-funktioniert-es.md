@@ -20,6 +20,10 @@ Jede Karte liegt in einem Fach. Weisst du sie, rückt sie weiter und kommt spät
 - **Einfach:** Die Karte überspringt ein Fach.
 - **Neue Wörter:** Pro Tag und Sprache kommen höchstens 10 neue aus den fertigen Themen, einstellbar unter «Mehr». Deine eigenen Wörter kommen immer sofort. Spielst du nach dem Tageslimit weiter, kommen pro 5-Minuten-Runde noch bis zu 2 neue dazu.
 
+## Der Lernweg
+
+Die fertigen Themen sind in Stufen geordnet, von «Zuerst reden» bis «Weiter auf A2». Gehen dir die neuen Wörter aus, schlägt die Startseite das nächste Thema vor. Du kannst jederzeit ein anderes wählen.
+
 ## Bereiche
 
 | Bereich | Was du dort findest |

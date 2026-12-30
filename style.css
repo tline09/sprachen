@@ -11,7 +11,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--text);overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
 ul,ol{list-style:none}
-h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+h1,h2,h3{overflow-wrap:anywhere;hyphens:auto;font-family:var(--disp);font-weight:700;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
 h1{font-size:32px}h2{font-size:22px}h3{font-size:18px}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0}
@@ -194,6 +194,14 @@ th{font-weight:650}
 .rueck{font-size:18px;margin-bottom:10px;min-height:28px}.rueck strong{font:700 23px/1.2 var(--disp)}
 .endkater{width:130px;margin-bottom:-1px}
 #lernen .voll[disabled]{opacity:.45}
+
+.gruppe{border-bottom:1px solid var(--line)}
+.gruppe summary{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:16px 0;cursor:pointer;list-style:none}
+.gruppe summary::-webkit-details-marker{display:none}
+.gruppe summary::before{content:"";width:10px;height:10px;border-right:3px solid var(--ct);border-bottom:3px solid var(--ct);transform:rotate(-45deg);margin-left:3px;transition:transform .15s}
+.gruppe[open] summary::before{transform:rotate(45deg)}
+.gruppe summary strong{font:700 21px/1.25 var(--disp);display:block}
+.gruppe .liste{margin:0 0 18px 32px}.gruppe .liste>li:last-child{border-bottom:0}
 
 /* Navigation */
 .nav{position:fixed;z-index:5;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
