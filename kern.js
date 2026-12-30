@@ -31,7 +31,7 @@
     }
     return alle;
   }
-  const leer = () => ({ app: 'sprachen', v: 1, w: {}, p: {}, a: {}, g: {}, s: { u: 0 }, d: {} });
+  const leer = () => ({ app: 'sprachen', v: 1, w: {}, p: {}, a: {}, g: {}, k: {}, s: { u: 0 }, d: {} });
   const sortiert = o => o && typeof o === 'object' && !Array.isArray(o) ? Object.keys(o).sort().reduce((r, k) => (r[k] = sortiert(o[k]), r), {}) : o;
   const text = o => JSON.stringify(sortiert(o));
   const neuer = (x, y) => !x ? y : !y ? x : (x.u || 0) !== (y.u || 0) ? ((x.u || 0) > (y.u || 0) ? x : y) : (text(x) >= text(y) ? x : y);
@@ -39,7 +39,7 @@
     const r = leer();
     for (const doc of [a, b]) {
       if (!doc || doc.app !== 'sprachen') continue;
-      for (const f of ['w', 'p', 'a', 'g']) for (const id of Object.keys(doc[f] || {})) if (/^[\p{L}\p{N}:_-]{1,120}$/u.test(id) && id !== '__proto__' && doc[f][id] && typeof doc[f][id] === 'object') r[f][id] = neuer(r[f][id], doc[f][id]);
+      for (const f of ['w', 'p', 'a', 'g', 'k']) for (const id of Object.keys(doc[f] || {})) if (/^[\p{L}\p{N}:_-]{1,120}$/u.test(id) && id !== '__proto__' && doc[f][id] && typeof doc[f][id] === 'object') r[f][id] = neuer(r[f][id], doc[f][id]);
       r.s = neuer(r.s, doc.s);
       for (const t of Object.keys(doc.d || {})) if (/^\d{4}-\d\d-\d\d$/.test(t)) for (const ger of Object.keys(doc.d[t])) if (/^g\w{1,12}$/.test(ger)) { const z = ((r.d[t] = r.d[t] || {})[ger] = r.d[t][ger] || {}); for (const l in doc.d[t][ger]) z[l] = Math.max(z[l] || 0, +doc.d[t][ger][l] || 0); }
     }

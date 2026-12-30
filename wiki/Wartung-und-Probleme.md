@@ -5,7 +5,7 @@ Die Seite braucht fast keine Pflege: kein Server, keine Pakete, keine Updates.
 ## Ab und zu
 
 - **Einmal im Monat:** Mehr → Sicherung speichern.
-- **Einmal im Jahr:** Schlüssel erneuern, wenn er abläuft.
+- **Einmal im Jahr:** Schlüssel erneuern, wenn er abläuft, und Prüfungstermine in `inhalt/pruefung.js` anpassen.
 
 ## Wenn etwas nicht geht
 

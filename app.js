@@ -31,7 +31,7 @@ function karten(l) { // eigene Wörter plus eingeschaltete Themen, ohne Doppelte
 }
 // Eigene Themen: alle eigenen Wörter mit demselben Themennamen
 const eigeneThemen = l => { const m = new Map(); for (const k of eigene(l)) if (k.q) { const s = K.flach(k.q); if (!m.has(s)) m.set(s, { id: 'e-' + encodeURIComponent(s), t: k.q, karten: [], q: [], eigen: true }); m.get(s).karten.push(k); } return [...m.values()]; };
-const themaVon = (l, id) => id && (id.startsWith('e-') ? eigeneThemen(l).find(x => x.id === 'e-' + encodeURIComponent(id.slice(2)) || x.id === id) : INH[l].themen.find(x => x.id === id));
+const themaVon = (l, id) => id && (/^(gr|p)-/.test(id) ? sammlung(l, id) : id.startsWith('e-') ? eigeneThemen(l).find(x => x.id === 'e-' + encodeURIComponent(id.slice(2)) || x.id === id) : INH[l].themen.find(x => x.id === id));
 const karteVon = id => FEST[id] || (doc.w[id] && !doc.w[id].del ? Object.assign({ id, eigen: true }, doc.w[id]) : null);
 function stand(l) {
   const h = K.tag(), ks = karten(l), r = { faellig: [], neu: [], fach: [0, 0, 0, 0, 0, 0], alle: ks };
@@ -84,8 +84,11 @@ function heute() {
   ${gh ? '' : '<div class="hinweis" style="margin-top:28px"><p><strong>Noch nur auf diesem Gerät.</strong> Mit dem Abgleich hast du alles überall.</p><a class="btn klein" href="#mehr">Abgleich einrichten</a></div>'}</section></div>`)}`;
 }
 const fortschritt = t => t.karten.reduce((s, k) => s + Math.min(3, doc.p[k.id] && doc.p[k.id].b || 0), 0) / (3 * t.karten.length);
-const kopfThemen = s => `<div class="seite"><h1>Themen</h1><p class="soft" style="margin-top:6px">${L === 'es' ? 'Spanisch aus Kolumbien und Mexiko' : L === 'en' ? 'Amerikanisches Englisch' : SPR[L].n}, Niveau ${L === 'en' ? 'B2' : 'A1'}</p><div class="wahl">${[['themen', 'Wörter'], ['themen/grammatik', 'Grammatik'], ['themen/klang', 'Aussprache']].map(([h, t]) => `<button data-geh="${h}" aria-pressed="${h === (s ? 'themen/' + s : 'themen')}">${t}</button>`).join('')}</div>`;
+const kopfThemen = s => `<div class="seite"><h1>Themen</h1><p class="soft" style="margin-top:6px">${L === 'es' ? 'Spanisch aus Kolumbien und Mexiko' : L === 'en' ? 'Amerikanisches Englisch' : SPR[L].n}, Niveau ${L === 'en' ? 'B1 bis B2' : 'A1 bis A2'}</p><div class="wahl">${[['themen', 'Wörter'], ['themen/grammatik', 'Grammatik'], ['themen/klang', 'Aussprache'], ['themen/pruefung', 'Prüfung']].map(([h, t]) => `<button data-geh="${h}" aria-pressed="${h === (s ? 'themen/' + s : 'themen')}">${t}</button>`).join('')}</div>`;
 function themenSeite(id) {
+  if (id === 'pruefung') return pruefungListe();
+  if (id && id.startsWith('p-')) { const [x, nr] = id.slice(2).split('/'); return pruefungSeite(x, nr); }
+  if (id && id.startsWith('gr-')) { const [x, y] = id.slice(3).split('/'); return gruppeSeite(x, y); }
   if (id === 'klang' || /^k\d+$/.test(id || '')) return klangSeite(id);
   if (id && id.startsWith('g-')) return grammatik(id.slice(2));
   const t = themaVon(L, id);
@@ -97,12 +100,13 @@ function themenSeite(id) {
   return kopfThemen(g ? 'grammatik' : '') + `${g ? '' : '<p style="margin-top:14px"><a href="#woerter">Alle meine Wörter ansehen und suchen</a></p>' + eigenBlock() + gruppenListe()}<ul class="liste" ${g ? '' : 'hidden'}>${g ? INH[L].grammatik.map(x => { const r = doc.g[L + ':' + x.id]; return `<li class="thema"><a href="#themen/g-${x.id}"><strong>${esc(x.t)}</strong></a><span class="fachnr">${r ? r.r + ' von ' + x.ex.length + ' richtig' : x.ex.length + ' Übungen'}</span></li>`; }).join('')
     : ''}</ul></div>`;
 }
-const eigenBlock = () => { const e = eigeneThemen(L); return `<h2 style="margin-top:22px">Eigene Themen</h2>${e.length ? `<ul class="liste">${e.map(x => { const f = Math.round(100 * fortschritt(x)); return `<li class="thema"><a href="#themen/${x.id}"><strong>${esc(x.t)}</strong><span class="soft">${mz(x.karten.length, 'Wort', 'Wörter')}${f ? ', ' + f + ' % gelernt' : ''}</span><span class="balken"><i style="width:${f}%"></i></span></a></li>`; }).join('')}</ul>` : '<p class="soft" style="margin-top:6px">Gib beim Eintragen einen Themennamen an, dann erscheint das Thema hier.</p>'}<div class="reihe"><a class="btn klein hell" href="#neu">Neues Thema anlegen</a></div><h2 style="margin-top:32px">Dein Lernweg</h2><p class="soft">${INH[L].themen.length} Themen, ${INH[L].themen.reduce((s, t) => s + t.karten.length, 0)} Wörter und Sätze. Geh der Reihe nach oder spring, wohin du willst.</p>`; };
+const eigenBlock = () => { const e = eigeneThemen(L); return `<h2 style="margin-top:22px">Eigene Themen</h2>${e.length ? `<ul class="liste">${e.map(x => { const f = Math.round(100 * fortschritt(x)); return `<li class="thema"><a href="#themen/${x.id}"><strong>${esc(x.t)}</strong><span class="soft">${mz(x.karten.length, 'Wort', 'Wörter')}${f ? ', ' + f + ' % gelernt' : ''}</span><span class="balken"><i style="width:${f}%"></i></span></a></li>`; }).join('')}</ul>` : '<p class="soft" style="margin-top:6px">Gib beim Eintragen einen Themennamen an, dann erscheint das Thema hier.</p>'}<div class="reihe"><a class="btn klein hell" href="#neu">Neues Thema anlegen</a></div><h2 style="margin-top:32px">Fertige Themen</h2><p class="soft">${INH[L].themen.length} Themen, ${INH[L].themen.reduce((s, t) => s + t.karten.length, 0)} Wörter und Sätze. Ordne sie, wie es dir passt.</p>` + ordnungsWahl(); };
 function gruppenListe() {
-  const G = gruppen(L), jetzt = G.findIndex(g => g.th.some(t => aktiv(L, t.id) && fortschritt(t) < .99)), offen = offeneGruppen[L] = offeneGruppen[L] || new Set([Math.max(0, jetzt)]);
-  return G.map((g, i) => { const f = Math.round(100 * g.th.reduce((s, t) => s + fortschritt(t), 0) / g.th.length); return `<details class="gruppe" data-gr="${i}" ${offen.has(i) ? 'open' : ''}><summary><span><strong>${esc(g.t)}</strong><span class="soft">${esc(g.d)}</span></span><span class="fachnr">${mz(g.th.length, 'Thema', 'Themen')}${f ? '<br>' + f + ' %' : ''}</span></summary><ul class="liste">${g.th.map(x => { const p = Math.round(100 * fortschritt(x)); return `<li class="thema"><a href="#themen/${x.id}"><strong>${esc(x.t)}</strong><span class="soft">${x.karten.length} Wörter${p ? ', ' + p + ' % gelernt' : ''}</span><span class="balken"><i style="width:${p}%"></i></span></a>${schalter(x)}</li>`; }).join('')}</ul></details>`; }).join('');
+  if (ordnung === 'meine') return meineListe();
+  const key = L + ordnung, G = ordnung === 'niveau' ? nachNiveau(L) : gruppen(L), jetzt = G.findIndex(g => g.th.some(t => aktiv(L, t.id) && fortschritt(t) < .99)), offen = offeneGruppen[key] = offeneGruppen[key] || new Set([Math.max(0, jetzt)]);
+  return G.map((g, i) => { const f = Math.round(100 * g.th.reduce((s, t) => s + fortschritt(t), 0) / g.th.length); return `<details class="gruppe" data-gr="${i}" ${offen.has(i) ? 'open' : ''}><summary><span><strong>${esc(g.t)}</strong><span class="soft">${esc(g.d)}</span></span><span class="fachnr">${mz(g.th.length, 'Thema', 'Themen')}${f ? '<br>' + f + ' %' : ''}</span></summary><ul class="liste">${g.th.map(themaZeile).join('')}</ul></details>`; }).join('');
 }
-document.addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.gr !== undefined && d.isConnected) d.open ? offeneGruppen[L].add(+d.dataset.gr) : offeneGruppen[L].delete(+d.dataset.gr); }, true);
+document.addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.gr !== undefined && d.isConnected) { const o = offeneGruppen[L + ordnung]; if (o) d.open ? o.add(+d.dataset.gr) : o.delete(+d.dataset.gr); } }, true);
 const schalter = t => { const a = aktiv(L, t.id); return `<button class="schalter" data-aktiv="${t.id}" aria-pressed="${a}" aria-label="${esc(t.t)}: ${a ? 'im Kasten, herausnehmen' : 'in den Kasten legen'}">${a ? 'Im Kasten' : 'Hinzufügen'}</button>`; };
 function wortZeile(k) {
   const p = doc.p[k.id];
@@ -224,7 +228,7 @@ function datei(name, text, typ) { const a = document.createElement('a'); a.href 
 let runde = null, uhr;
 function los(art, themaId) {
   const s = stand(L), menge = set('menge', 10); let ks, modus = 'karte', extra = false;
-  if (themaId) { ks = themaVon(L, themaId).karten.filter(k => !(doc.p[k.id] && doc.p[k.id].x)).sort((a, b) => (doc.p[a.id] && doc.p[a.id].b || 0) - (doc.p[b.id] && doc.p[b.id].b || 0)).slice(0, menge); if (!themaId.startsWith('e-') && !aktiv(L, themaId)) { doc.a[L + ':' + themaId] = { on: 1, u: Date.now() }; speichern(); } }
+  if (themaId) { ks = themaVon(L, themaId).karten.filter(k => !(doc.p[k.id] && doc.p[k.id].x)).sort((a, b) => (doc.p[a.id] && doc.p[a.id].b || 0) - (doc.p[b.id] && doc.p[b.id].b || 0)).slice(0, menge); if (!/^(e|gr|p)-/.test(themaId) && !aktiv(L, themaId)) { doc.a[L + ':' + themaId] = { on: 1, u: Date.now() }; speichern(); } }
   else if (art === 'extra') { ks = s.alle.filter(k => doc.p[k.id] && doc.p[k.id].b).sort((a, b) => doc.p[a.id].b - doc.p[b.id].b || doc.p[b.id].f - doc.p[a.id].f).slice(0, menge); extra = true; }
   else if (art === 'schwer') ks = s.alle.filter(k => doc.p[k.id] && doc.p[k.id].f >= 2).sort((a, b) => doc.p[b.id].f - doc.p[a.id].f).slice(0, menge);
   else if (art === 'mehr') ks = s.neu.slice(0, 5);
@@ -324,8 +328,8 @@ addEventListener('popstate', () => { if (runde) schliesse(true); if (sp) spielZu
 document.addEventListener('click', async e => {
   const t = e.target.closest('button,[data-um]'); if (!t) return; const d = t.dataset;
   if (d.ton !== undefined) { sprich(d.ton, d.tl); return; }
-  if (spassKlick(t, d)) return;
-  if (d.lang) { if (L !== d.lang) { stopp(); gOffen = new Set(); L = d.lang; merken(LKEY, L); entwurf.zeilen = null; suche = ''; const [a, b] = route(); if (b && a !== 'neu') geh(a === 'themen' && /^g(-|rammatik)/.test(b) ? 'themen/grammatik' : a === 'themen' && /^k(\d|lang)/.test(b) ? 'themen/klang' : a === 'themen' && /^d-/.test(b) ? 'spielen' : a); else male(); } return; }
+  if (spassKlick(t, d) || planKlick(t, d)) return;
+  if (d.lang) { if (L !== d.lang) { stopp(); gOffen = new Set(); L = d.lang; merken(LKEY, L); entwurf.zeilen = null; suche = ''; const [a, b] = route(); if (b && a !== 'neu') geh(a === 'themen' && /^g(-|rammatik)/.test(b) ? 'themen/grammatik' : a === 'themen' && /^p(-|ruefung)/.test(b) ? 'themen/pruefung' : a === 'themen' && /^k(\d|lang)/.test(b) ? 'themen/klang' : a === 'themen' && /^d-/.test(b) ? 'spielen' : a); else male(); } return; }
   if (t.id === 'sync') { if (gh) ghSync(); if (route()[0] !== 'mehr') geh('mehr'); return; }
   if (d.los) return los(d.los); if (d.thema) return los('karte', d.thema);
   if (d.geh) return geh(d.geh);

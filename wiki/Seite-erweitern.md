@@ -10,6 +10,8 @@ Für eigene Wörter und Themen reicht die Seite selbst, siehe [Wörter und Theme
 | `inhalt/mehr-es.js`, `mehr-fr.js`, `mehr-en.js` | Ausbau: weitere Themen, Grammatik bis A2, Geschichten, Dialoge und der Lernweg |
 | `inhalt/sprechen.js` | Ferien, Smalltalk, Kolumbien, Mexiko, Dialoge |
 | `inhalt/spass.js` | Geschichten, Aussprache, Reise, Missionen |
+| `inhalt/pruefung.js` | Prüfungen, Übungen und Niveaus der Themen |
+| `lernplan.js` | Gruppen, Niveau-Ansicht und Prüfungsseiten |
 | `kern.js` | Fächer, Antworten prüfen, Zusammenführen |
 | `app.js` | Seiten, Karten, Abgleich |
 | `spass.js` | Spiele |
@@ -20,7 +22,7 @@ Für eigene Wörter und Themen reicht die Seite selbst, siehe [Wörter und Theme
 
 1. Datei auf GitHub öffnen und auf den Stift klicken.
 2. Ändern und mit **Commit changes** speichern.
-3. In `sw.js` die Nummer erhöhen, zum Beispiel `sprachen-5` auf `sprachen-6`.
+3. In `sw.js` die Nummer erhöhen, zum Beispiel `sprachen-6` auf `sprachen-7`.
 4. Nach 1 bis 2 Minuten ist es online.
 
 ## Neues Thema mit Wörtern

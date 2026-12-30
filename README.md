@@ -5,6 +5,7 @@ Lateinamerikanisches Spanisch mit Schwerpunkt Kolumbien und Mexiko und Französi
 - **Karteikarten** in fünf Fächern mit wachsenden Abständen (1, 2, 5, 12, 30 Tage)
 - **Lernarten:** Karten, Schnell sprechen (gegen die Uhr), Schreiben, Hören
 - **Lernweg** mit rund 100 Themen und gegen 2000 Wörtern und Sätzen
+- **Prüfungsvorbereitung** für DELE, DELF, fide, B2 First und TOEFL, dazu eigene Gruppen und Ansicht nach Niveau
 - **5-Minuten-Runde und Spiele:** Paare, Blitz, Satz bauen, Gutes Ohr. Jede Runde bringt Kater Tinto auf seiner Reise weiter
 - **Geschichten** mit Tinto zum Hören und Lesen, **Aussprache** mit Hörtest und eigener Aufnahme (wird nicht gespeichert)
 - **Dialoge** für Ferien und Smalltalk, Gesprächsfragen für italki, Grammatik mit Übungen
